@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 1.1 - 17 Dec 2026
+- Logo size: the Capital Pride logo is smaller so it sits in proportion with the menu and the text. It is reduced in the top bar (on computer and phone), on the joining and sign-in screens and on receipts.
+
 ## Version 1.0 - 17 Dec 2026
 
 First version of the Capital Pride Infra Projects demo. It has the office web app, the directors and associates app, the customer app and a sample joining form: live plot layout with blocking and booking, bookings with EMI plans, commission hierarchy, receipts and vouchers, the notification bell and Reminders, announcements and bonanza, social media sharing, documents, WhatsApp templates and the 360 degree project view.
