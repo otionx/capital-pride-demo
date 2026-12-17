@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 1.3 - 17 Dec 2026
+- Top bar: on a computer the menu (Home, Projects, Sales, Team, Accounts) now sits in the centre of the bar, with the logo on the left and the Viewing box, bell and profile on the right.
+
 ## Version 1.2 - 17 Dec 2026
 - Logo size: a little larger than in Version 1.1, between the Version 1.0 and Version 1.1 sizes, in the top bar, on the joining and sign-in screens and on receipts.
 
