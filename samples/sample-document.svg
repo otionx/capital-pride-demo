@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sample document card. Not a real identity document">
+<rect width="640" height="400" rx="22" fill="#f4f5f9"/>
+<rect x="14" y="14" width="612" height="372" rx="16" fill="#fff" stroke="#06305a" stroke-width="4" stroke-dasharray="14 10"/>
+<rect x="14" y="14" width="612" height="70" rx="16" fill="#06305a"/>
+<text x="320" y="60" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" fill="#fff">SAMPLE DOCUMENT</text>
+<rect x="46" y="116" width="150" height="180" rx="10" fill="#fdf0dc" stroke="#e07b00" stroke-width="3"/>
+<circle cx="121" cy="180" r="34" fill="#e07b00" opacity=".55"/><path d="M70 296c6-44 28-62 51-62s45 18 51 62z" fill="#e07b00" opacity=".55"/>
+<g fill="#c9d1e0"><rect x="228" y="124" width="300" height="20" rx="6"/><rect x="228" y="162" width="360" height="20" rx="6"/><rect x="228" y="200" width="250" height="20" rx="6"/><rect x="228" y="238" width="330" height="20" rx="6"/><rect x="228" y="276" width="200" height="20" rx="6"/></g>
+<text x="320" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#b3261e">FOR DEMO ONLY · NOT A REAL ID</text>
+<text x="320" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="74" font-weight="800" fill="#b3261e" opacity=".13" transform="rotate(-18 320 210)">SAMPLE</text>
+</svg>

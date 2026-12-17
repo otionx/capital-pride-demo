@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sample applicant picture 1, an illustration, not a photo of a person">
+<rect width="400" height="400" fill="#fdf0dc"/>
+<circle cx="200" cy="158" r="72" fill="#e0ac7e"/>
+<path d="M128 150c0-52 32-84 72-84s72 32 72 84c-18-30-44-44-72-44s-54 14-72 44z" fill="#2b1d14"/>
+<path d="M72 400c8-86 60-128 128-128s120 42 128 128z" fill="#0a4f8f"/>
+<circle cx="176" cy="160" r="6" fill="#1f2937"/><circle cx="224" cy="160" r="6" fill="#1f2937"/>
+<path d="M178 190q22 16 44 0" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+<rect x="0" y="344" width="400" height="56" fill="#06305a" opacity=".92"/>
+<text x="200" y="380" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">SAMPLE PICTURE 1</text>
+</svg>

@@ -1,0 +1,5 @@
+tests/.cache/
+tests/fixtures/blank.html
+__pycache__/
+*.pyc
+.DS_Store

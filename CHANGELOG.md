@@ -1,0 +1,41 @@
+# Changelog
+
+Every update to this demo is listed here with its version number.
+The current version is also shown at the bottom of every screen.
+
+## Version 1.0 - 17 Dec 2026
+
+First version of the Capital Pride Infra Projects demo. It has the office web app, the directors and associates app, the customer app and a sample joining form: live plot layout with blocking and booking, bookings with EMI plans, commission hierarchy, receipts and vouchers, the notification bell and Reminders, announcements and bonanza, social media sharing, documents, WhatsApp templates and the 360 degree project view.
+
+Branding
+- Capital Pride Infra Projects name, logo and navy, blue and orange colours on every screen, message template, receipt, PDF and file name.
+- Director, associate and company IDs start with `CPI` (for example `CPI00009`).
+- The demo keeps its data under its own storage key in the browser, separate from any other demo.
+
+Layout import and pricing
+- Sizes read from a layout drawing or a plot sheet keep their unit. The size is saved as written and converted to the project's unit for pricing, with 1 sq.yd = 9 sq.ft. `100 SY` and `900 SFT` are both saved as 100 sq.yd.
+- A size is priced only when its unit is clear and the size is plausible. If the unit is missing, unclear or conflicting, or the size is implausible or absent, the plot has no price and waits for review, one plot at a time.
+- A size guessed from the outline on a drawing is shown as a hint and is never priced. There is no way to confirm several plots at once.
+- Plots waiting for review cannot be blocked or booked from the layout, the booking form, the associate app or anywhere else, and are left out of availability messages and the commission calculator.
+- "Confirm area" is a separate action on one plot and needs a value and a unit. "Edit facing and block" no longer has an area box and does not change or confirm the area.
+- An import never changes a plot that is blocked, booked, sold, registered or under mortgage, and never changes a booking or a receipt. An area confirmed by hand is not changed by a later import. Reading the same drawing again changes nothing.
+- A project with no plot that can be booked shows "No bookable plots" and a button back to the layout review. Choosing such a project no longer stops the screen or keeps another project's plot.
+- The layout screen has an "Area to confirm" filter with a count, and plots waiting for review are marked on the drawing.
+
+Joining form
+- Sample only. Every step says "Demo only. Nothing is sent."
+- No text boxes and no uploads. The applicant is made up by the app and the pictures are the sample images in `samples/`.
+- No Aadhaar, PAN, bank, nominee or document details are asked for, shown or stored. The office Joining requests screen shows the sample requests and can still approve, send back or reject them.
+- Messages about joining are logged as "Not sent (demo)".
+- Joining data saved in a browser by an earlier build of this prototype is replaced with sample data when the demo opens. Only the joining records, the associate created from an approved request and the related message log lines are changed.
+
+Demo mode
+- WhatsApp, phone calls, the phone's share list and posting pages are not opened. The buttons work inside the app and say that nothing was sent.
+- Sample mobile numbers start with 5, so they are not real mobile numbers. The sample lead file uses made-up names and numbers.
+- The Master data and lead forms carry a notice to use made-up details only.
+
+Fix
+- Joining requests: the section headings and their "Checked" tick boxes were hidden by a style clash, so a request could not be approved. They are shown again.
+
+Tests
+- Browser tests are in `tests/`. See `tests/README.md`.
