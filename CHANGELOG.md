@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 1.2 - 17 Dec 2026
+- Logo size: a little larger than in Version 1.1, between the Version 1.0 and Version 1.1 sizes, in the top bar, on the joining and sign-in screens and on receipts.
+
 ## Version 1.1 - 17 Dec 2026
 - Logo size: the Capital Pride logo is smaller so it sits in proportion with the menu and the text. It is reduced in the top bar (on computer and phone), on the joining and sign-in screens and on receipts.
 
