@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.3 - 19 Dec 2026
+- Menu is quicker to use with a mouse. Pointing at Home, Projects, Sales, Team or Accounts drops its list of pages down straight away, and clicking the option itself opens its first page in one click. On a touch screen a tap opens the list, as before.
+- Overview has shortcuts on the title row for the most used actions: New booking, Client receipt, Block a plot, Add associate and Associate voucher. Narrower screens show the first few; the Create button still lists them all.
+
 ## Version 2.2 - 19 Dec 2026
 - Overview no longer shows the same thing twice. The upper row and the lower panel now do different jobs.
 - Upper row, where the business stands: Bookings (total value, how many, and the last six months as bars), Collected (with the share of bookings collected and what is still to collect), Plots available, and Commission to pay (what associates have earned on money received and not yet been paid, with a Pay out button).

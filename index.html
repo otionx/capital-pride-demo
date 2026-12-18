@@ -402,6 +402,13 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .fxd .ab{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:0 20px;height:clamp(36px,5.2vh,42px);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}.fxd .ab:hover{background:rgba(255,255,255,.12)}.fxd .ab.w{background:var(--go);border-color:transparent;color:var(--oink);font-weight:600}
 .hh .more button{min-height:38px}
 @media (max-width:640px){.hh .more{order:3;width:100%}.fxd .df{justify-content:flex-start}}
+/* shortcuts on the Overview title row */
+.qs{display:flex;gap:8px;min-width:0}.qs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 14px;height:38px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;font-weight:500;font-size:13.5px;color:var(--ink);white-space:nowrap}.qs button svg{width:15px;height:15px;color:var(--brand)}.qs button:hover{border-color:var(--brand);background:var(--soft)}
+@media (min-width:1201px){.hh:has(.qs) .lead{display:none}.hh{flex-wrap:nowrap}}
+@media (max-width:1560px){.qs button:nth-child(n+5){display:none}}
+@media (max-width:1400px){.qs button:nth-child(n+4){display:none}}
+@media (max-width:1280px){.qs button:nth-child(n+3){display:none}}
+@media (max-width:1200px){.hh>.row:first-child{flex-wrap:wrap!important}.qs{flex-wrap:wrap}.qs button{display:inline-flex!important}}
 </style>
 </head>
 <body>
@@ -414,11 +421,11 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 <nav id="mnav" aria-label="Main menu" hidden></nav>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Receipt" onclick="if(event.target===this)closeRc()" onkeydown="if(event.key==='Escape')closeRc()"></div>
 <div id="toast" class="toast" hidden role="status"></div>
-<div id="navdd" hidden role="menu"></div>
+<div id="navdd" hidden role="menu" onmouseenter="ddKeep()" onmouseleave="if(HOV.matches)ddLater()"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.2';
+const APP_VERSION='2.3';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -800,11 +807,17 @@ function setRole(r){S.role=r;render()}
 function goNav(v){S.more=false;S.bkMode='list';S.bkDone=null;go(v)}
 /* one small list that drops below a button: the pages of a menu item, or the things you can create */
 function ddClose(){const d=$('#navdd');if(!d||d.hidden)return;d.hidden=true;d.innerHTML='';document.querySelectorAll('[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'))}
-function ddOpen(btn,items,ev){if(ev)ev.stopPropagation();const d=$('#navdd'),was=btn.getAttribute('aria-expanded')==='true';ddClose();if(was)return;DD=items;
+function ddOpen(btn,items,ev,quiet){if(ev)ev.stopPropagation();const d=$('#navdd'),was=btn.getAttribute('aria-expanded')==='true';ddClose();if(was)return;DD=items;
  d.innerHTML=items.map((x,i)=>x?`<button role="menuitem" class="${x[3]?'cur':''}" onclick="ddPick(${i})">${ic(x[1])}<span>${x[0]}</span></button>`:'<hr>').join('');d.hidden=false;
- const r=btn.getBoundingClientRect();d.style.top=Math.round(r.bottom+8)+'px';d.style.left=Math.round(Math.max(8,Math.min(innerWidth-d.offsetWidth-8,r.left)))+'px';btn.setAttribute('aria-expanded','true');const f=d.querySelector('button.cur')||d.querySelector('button');if(f)f.focus()}
+ const r=btn.getBoundingClientRect();d.style.top=Math.round(r.bottom+8)+'px';d.style.left=Math.round(Math.max(8,Math.min(innerWidth-d.offsetWidth-8,r.left)))+'px';btn.setAttribute('aria-expanded','true');if(!quiet){const f=d.querySelector('button.cur')||d.querySelector('button');if(f)f.focus()}}
 let DD=[];function ddPick(i){const x=DD[i];ddClose();if(x)x[2]()}
 function navMenu(btn,name,ev){const g=navGroups().find(x=>x.name===name);if(!g)return;ddOpen(btn,g.pages.map(p=>[p[1],p[2],()=>{if(p[0]==='pnew')S.np=null;goNav(p[0])},S.view===p[0]]),ev)}
+/* With a mouse: point at a main option and its pages drop down; click the option itself to open its first page in one click.
+   On a touch screen there is no pointing, so a tap opens the list. */
+const HOV=matchMedia('(hover:hover) and (pointer:fine)');let ddT=0;
+function ddKeep(){clearTimeout(ddT)}function ddLater(){clearTimeout(ddT);ddT=setTimeout(ddClose,260)}
+function navHover(btn,name){if(!HOV.matches)return;ddKeep();if(btn.getAttribute('aria-expanded')==='true')return;const g=navGroups().find(x=>x.name===name);if(!g||g.pages.length<2)return ddClose();ddOpen(btn,g.pages.map(p=>[p[1],p[2],()=>{if(p[0]==='pnew')S.np=null;goNav(p[0])},S.view===p[0]]),null,true)}
+function navClick(btn,name,ev){if(!HOV.matches)return navMenu(btn,name,ev);ddKeep();ddClose();goNav(navGroups().find(x=>x.name===name).pages[0][0])}
 function homeMenu(btn,ev){ddOpen(btn,[['New booking','user',()=>{newBk();go('booking')}],['Client receipt','in',()=>{S.vch.credits=0;S.vf={};go('credits')}],['Block a plot','map',()=>go('layout')],null,['Add associate','team',()=>{S.master='Associate';S.step=0;go('master')}],['Associate voucher','out',()=>{S.vch.debits=0;S.vf={};go('debits')}],['Traveller voucher','globe',()=>{S.vch.debits=1;S.vf={};go('debits')}],null,['Send an update','bell',()=>go('notify')]],ev)}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#navdd'))ddClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});addEventListener('resize',ddClose);
 const GI={Home:'home',Projects:'grid',Sales:'cal',Team:'team',Accounts:'rupee',WhatsApp:'chat',Rules:'list'};
@@ -864,7 +877,7 @@ V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due))
   <div class="fxh"><h2>Needs attention</h2><button class="va" aria-label="Open all reminders" title="All reminders" onclick="go('remind')">${arrow}</button></div>
   ${list.length?`<div class="fxl">${list.map(x=>`<button class="fxr" aria-pressed="${x===cur}" onclick="S.dfu.sel='${x.key}';render()"><span class="fi ${x.tone}">${ic(x.icon)}</span><span style="min-width:0"><b>${x.title}</b><small>${x.sub}</small></span><span class="st">${x.chip}</span></button>`).join('')}</div>${det}`:`<div class="none">Nothing needs attention here right now.</div>`}</section>`;
  const extra=f.more==='chart'?collChart():f.more==='act'?`<div class="card"><h2>Recent activity</h2><div>${[...audit].sort((x,y)=>y.when-x.when).slice(0,6).map(e=>`<div class="person"><div><b style="font-weight:500">${esc(e.text)}</b><small>${esc(P(e.pid).name)} · plot ${e.no} · ${esc(e.by)} · ${fd(e.when)}</small></div></div>`).join('')}</div></div>`:'';
- return `<div class="hh"><div><h1>Overview</h1><p class="lead">Sales, collections, plots and what needs doing today, ${fd(TODAY)}.</p></div><div class="row"><span class="more" role="group" aria-label="Show in place of the list">${[['chart','Collections'],['act','Activity']].map(m=>`<button aria-pressed="${f.more===m[0]}" title="${m[0]==='chart'?'Collections by month':'Recent activity'}" onclick="S.dfu.more=S.dfu.more==='${m[0]}'?'':'${m[0]}';render()">${m[1]}</button>`).join('')}</span><button class="rb" aria-label="Send an update" title="Send an update" onclick="go('notify')">${ic('bell')}</button><button class="btn p" id="hcreate" aria-haspopup="menu" aria-expanded="false" onclick="homeMenu(this,event)">${ic('plus')}Create</button></div></div>
+ return `<div class="hh"><div class="row" style="gap:18px;flex-wrap:nowrap;min-width:0"><div><h1>Overview</h1><p class="lead">Sales, collections, plots and what needs doing today, ${fd(TODAY)}.</p></div><div class="qs" role="group" aria-label="Shortcuts">${[['user','New booking',"newBk();go('booking')"],['in','Client receipt',"S.vch.credits=0;S.vf={};go('credits')"],['map','Block a plot',"go('layout')"],['team','Add associate',"S.master='Associate';S.step=0;go('master')"],['out','Associate voucher',"S.vch.debits=0;S.vf={};go('debits')"]].map(q=>`<button onclick="${q[2]}">${ic(q[0])}${q[1]}</button>`).join('')}</div></div><div class="row"><span class="more" role="group" aria-label="Show in place of the list">${[['chart','Collections'],['act','Activity']].map(m=>`<button aria-pressed="${f.more===m[0]}" title="${m[0]==='chart'?'Collections by month':'Recent activity'}" onclick="S.dfu.more=S.dfu.more==='${m[0]}'?'':'${m[0]}';render()">${m[1]}</button>`).join('')}</span><button class="rb" aria-label="Send an update" title="Send an update" onclick="go('notify')">${ic('bell')}</button><button class="btn p" id="hcreate" aria-haspopup="menu" aria-expanded="false" onclick="homeMenu(this,event)">${ic('plus')}Create</button></div></div>
  <div class="kx">${kx('Bookings','cal','b',rs(booked),`<b class="b">${bookings.length}</b> in all · <b class="b">${bNow.n}</b> in ${MON[TODAY.getMonth()]}`,bars)}${kx('Collected','rupee','g',rs(col),`<b class="g">${pct}%</b> of bookings · ${inr(booked-col)} to collect`,spark)}${kx('Plots available','map','',ok+'<small>of '+all.length+'</small>',projects.length+' projects'+(wait?' · '+wait+' waiting for area':''),tiles,`<button class="go" onclick="go('plist')">Open projects</button>`)}${kx('Commission to pay','team','',rs(owe),owed.length?`to <b class="b">${owed.length}</b> ${owed.length===1?'associate':'associates'}, earned on money received`:'All commission earned so far is paid',team)}</div>
  ${f.more?`<div class="fxalt">${extra}</div>`:panel}`};
 V.plist=()=>head('Projects','Open a project to see its live plot layout, units, documents and 360° view.',`<button class="btn p" onclick="S.np=null;go('pnew')">New project</button>`)+
@@ -1769,7 +1782,7 @@ function render(){saveSoon();sweep();{const cb=S.role==='cust'&&(bookings.find(x
  $('#whon').textContent=nm;$('#whor').textContent=rl;$('#av').textContent=nm.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();bellCount();if(BELL.open)bellDraw()}$('#role').value=S.role;$('#gear').hidden=S.role!=='admin';$('#gear').classList.remove('on');const nav=$('#nav');
  if(S.role!=='admin'){nav.hidden=true;$('#mnav').hidden=true;$('#main').innerHTML=(S.role==='join'?joinView():mobileView())+`<p class="foot" style="text-align:center">Version ${APP_VERSION} · Prototype · sample data</p>`;document.querySelectorAll('canvas.rlc[data-m]').forEach(c=>rlPaint(c,P(c.dataset.pid),{sel:S.msel}));mHook();if(S.role==='assoc')setTimeout(leadAlarmCheck,50);return}
  nav.hidden=false;const gs=navGroups(),cg=gs.find(g=>g.pages.some(p=>p[0]===S.view))||gs[0],tabs=cg.pages.filter(p=>p[0]!=='plist'&&p[0]!=='pnew');
- $('#gear').classList.toggle('on',cg.name==='Settings');nav.innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button class="ng" aria-current="${g===cg}" aria-haspopup="menu" aria-expanded="false" onclick="navMenu(this,'${g.name}',event)">${g.name}<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`).join('');ddClose();
+ $('#gear').classList.toggle('on',cg.name==='Settings');nav.innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button class="ng" aria-current="${g===cg}" aria-haspopup="menu" aria-expanded="false" onclick="navClick(this,'${g.name}',event)" onmouseenter="navHover(this,'${g.name}')" onmouseleave="ddLater()" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();navMenu(this,'${g.name}',event)}">${g.name}<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`).join('');ddClose();
  $('#mnav').hidden=false;$('#mnav').innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button aria-current="${g===cg}" onclick="goNav('${g.pages[0][0]}')">${ic(GI[g.name])}${g.name}</button>`).join('');
  $('#main').innerHTML=`<div class="page">${tabs.length>1&&S.view!=='plist'&&S.view!=='pnew'?`<div class="subtabs">${tabs.map(p=>`<button ${S.view===p[0]?'aria-current="page"':''} onclick="goNav('${p[0]}')">${ic(p[2])}${p[1]}</button>`).join('')}</div>`:''}${V[S.view]()}</div><p class="foot">Version ${APP_VERSION} · Prototype · all names and figures are sample data.</p>`;if(S.view==='v360')bind360();if(S.view==='layout'){if(L.sel&&!U(S.pid,L.sel))L.sel=null;lDraw();{const m=$('#lmap'),x=L.sx||0,y=L.sy||0;lPan(m);m.scrollLeft=x;m.scrollTop=y}$('#ldet').innerHTML=lDetail();if(L.act==='block')lEnd()}if(S.view==='wa')$('#wprev').textContent=fillT()}
 /* ---------- keep data in this browser ---------- */
