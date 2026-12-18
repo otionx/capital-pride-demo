@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.4 - 19 Dec 2026
+- Overview: the shortcut buttons beside the title (New booking, Client receipt, Block a plot, Add associate) are removed to keep the title row clean. The same actions are in the Create button.
+
 ## Version 2.3 - 19 Dec 2026
 - Menu is quicker to use with a mouse. Pointing at Home, Projects, Sales, Team or Accounts drops its list of pages down straight away, and clicking the option itself opens its first page in one click. On a touch screen a tap opens the list, as before.
 - Overview has shortcuts on the title row for the most used actions: New booking, Client receipt, Block a plot, Add associate and Associate voucher. Narrower screens show the first few; the Create button still lists them all.
