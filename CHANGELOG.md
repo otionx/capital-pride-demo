@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.1 - 19 Dec 2026
+- Overview fits one screen on a computer. Nothing needs scrolling: the figure cards, the filter row and the follow-ups panel are all visible at once, and the panel takes whatever height is left. Sizes ease down on shorter screens.
+- On shorter screens the booking card drops its bottom row. The balance due, the statement button and an orange Add receipt tile sit inside the card instead.
+- Collections and Activity are now two small buttons at the end of the filter row. What they open takes the place of the follow-ups panel, so the screen still does not scroll. Press the button again to bring the panel back.
+- Overview now uses the full width of the sheet.
+- On a phone or a narrow window the Overview scrolls as before.
+
 ## Version 2.0 - 18 Dec 2026
 
 New look for the office web app.
