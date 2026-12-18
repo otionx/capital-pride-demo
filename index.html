@@ -425,13 +425,6 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .fxq button>svg{width:16px;height:16px;opacity:.45}.fxq button:hover>svg{opacity:1}
 @media (max-width:1200px){.fxq{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fxq{grid-template-columns:1fr}.fxq button{min-height:64px}}
-/* quick-action tiles in the logo's orange, so they stand clear of the navy panel */
-.fxq button{background:var(--go);border-color:transparent;color:var(--oink);box-shadow:0 10px 22px -14px rgba(0,0,0,.55)}
-.fxq button:hover,.fxq button:focus-visible{background:linear-gradient(135deg,#ffbf5e,#f98f13);border-color:transparent;transform:translateY(-2px)}
-.fxq .qi,.fxq button:hover .qi{background:var(--navy);color:#ffb347}
-.fxq small{color:rgba(5,42,78,.82)}
-.fxq button>svg{opacity:.6}
-@media (prefers-reduced-motion:reduce){.fxq button:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -448,7 +441,7 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.11';
+const APP_VERSION='2.12';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
