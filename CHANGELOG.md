@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.2 - 19 Dec 2026
+- Overview no longer shows the same thing twice. The upper row and the lower panel now do different jobs.
+- Upper row, where the business stands: Bookings (total value, how many, and the last six months as bars), Collected (with the share of bookings collected and what is still to collect), Plots available, and Commission to pay (what associates have earned on money received and not yet been paid, with a Pay out button).
+- Lower panel, "Needs attention": one list of everything that needs doing now, most urgent first. It brings together overdue and due payments, plot blocks about to end, missed follow-ups and unconfirmed site visits, cheques to deposit, registrations coming due, new joining requests and birthdays. Tabs: All, Payments, Plot blocks, Other.
+- Choosing an item opens it on the right with its own actions, for example Collect payment, Send reminder, Call and Statement for a payment, or Open plot for a block. Payments and registrations also show the amount due, paid so far and the balance.
+- The Overdue and "Due in the next 30 days" cards and the filter row are removed, because the list covers them. Collections and Activity moved to the title row.
+
 ## Version 2.1 - 19 Dec 2026
 - Overview fits one screen on a computer. Nothing needs scrolling: the figure cards, the filter row and the follow-ups panel are all visible at once, and the panel takes whatever height is left. Sizes ease down on shorter screens.
 - On shorter screens the booking card drops its bottom row. The balance due, the statement button and an orange Add receipt tile sit inside the card instead.
