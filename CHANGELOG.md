@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.8 - 19 Dec 2026
+- Overview: the dark panel is now a work area that opens on Quick actions, the things done many times a day, one click each: New booking, Client receipt, Block a plot, Plot availability, Add associate, Associate voucher, Statements and reports, and Send an update.
+- Each quick action carries a live figure, for example how many plots can be booked, how many payments are due now, how many joining requests are waiting and how much commission is to be paid.
+- Needs attention is the second tab of the same panel, with its count. It works as before; the tabs by type are removed, and the bell and the Reminders screen still list everything.
+
 ## Version 2.7 - 19 Dec 2026
 - Overview, Needs attention list: no scroll bar is drawn any more. The list still scrolls with the mouse wheel, touch or the keyboard, and it fades out at the bottom when there are more rows below.
 
