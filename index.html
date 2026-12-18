@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one top bar with six destinations, a soft grey ground with white cards, one blue for actions; each screen leads with a title and at most one row of tabs. */
+/* Layout idea: the whole app on one white rounded sheet, used edge to edge; a top bar with the logo, a dark pill menu whose items open their own list of pages, and round tools; colours from the logo. The base styles come first; the block headed "Look 2" near the end sets the current look. */
 :root{--bg:#f4f5f9;--panel:#ffffff;--ink:#0a1033;--muted:#5a6079;--line:#e4e7ef;--brand:#06305a;--brand-ink:#ffffff;--soft:#fdf0dc;--navy:#06305a;--lime:#f58a0b;--acc:#e07b00;--link:#0a4f8f;--lgl:block;--lgd:none;--greybg:#eef1f5;--grey:#4b5568;
 --amber:#8f4a05;--amberbg:#fdf1de;--red:#b3261e;--redbg:#fdecea;--blue:#1d49c4;--bluebg:#e7edfd;--green:#0b6b3a;--greenbg:#e1f4e9;--purple:#6b3fa0;--purplebg:#f0e9fa;--brown:#7a4a1e;--brownbg:#f4e8da;--yellow:#6f5200;--yellowbg:#fcf1bd;
 --d-Available:#22a06b;--d-Blocked:#e2b203;--d-Booked:#3b6cf6;--d-Sold:#b0703a;--d-Registered:#8f5fd0;--d-Mortgage:#9aa3b2;
@@ -278,24 +278,105 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 .bpl{overflow-y:auto;flex:1}.bpi{width:100%;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;color:inherit;font:inherit;text-align:left}.bpi:hover{background:var(--greybg)}
 .bpn{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;margin-top:6px}
 .bpf{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.bpf .btn{flex:1;justify-content:center}
-/* top bar on a computer: logo left, menu in the centre of the bar, tools right */
-@media (min-width:981px){.top{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:20px}.top .logo{grid-column:1;justify-self:start}.top #nav{grid-column:2;justify-self:center}.top .tr{grid-column:3;justify-self:end;margin-left:0}}
+/* ===== Look 2 =====
+   A pale ground with the whole app on one white rounded sheet, used edge to edge.
+   Top bar: logo, a dark pill menu, round tools, the profile picture. Each menu item opens its own list of pages.
+   Home: a title row, four figure cards with a small chart, one filter row, one dark panel (list on the left, the chosen booking on the right). */
+/* colours come from the logo: its navy lettering, the blue of the house and the orange of the hand and sun */
+:root{--outer:#e6ebf3;--bg:#fbfcfe;--panel:#ffffff;--ink:#07223f;--muted:#5f6f86;--line:#e8edf4;--brand:#0a4f8f;--brand-ink:#ffffff;--soft:#e7f0fa;--acc:#0a4f8f;--link:#0a4f8f;--navy:#052a4e;--greybg:#eff3f8;--shadow:0 1px 2px rgba(5,42,78,.04),0 12px 28px -18px rgba(5,42,78,.2);--gb:linear-gradient(135deg,#1269b8,#054b87);--go:linear-gradient(135deg,#f9a534,#f07800);--oink:#052a4e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--outer:#020b18;--bg:#04162c;--panel:#0a2444;--ink:#f1f3fb;--muted:#a3abc9;--line:#1a3d68;--brand:#f58a0b;--brand-ink:#06305a;--soft:#143a66;--acc:#ffab40;--link:#ffab40;--greybg:#0f2f55;--shadow:none}}
+:root[data-theme="dark"]{--outer:#020b18;--bg:#04162c;--panel:#0a2444;--ink:#f1f3fb;--muted:#a3abc9;--line:#1a3d68;--brand:#f58a0b;--brand-ink:#06305a;--soft:#143a66;--acc:#ffab40;--link:#ffab40;--greybg:#0f2f55;--shadow:none}
+body{background:var(--outer);padding:12px}
+.top{background:var(--bg);border-bottom:0;border-radius:28px 28px 0 0;padding:0 28px;min-height:84px;gap:22px}
+main{background:var(--bg);border-radius:0 0 28px 28px;padding:10px 32px 36px}
+.page{max-width:none;gap:22px}.foot{max-width:none}
+h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
+.card,.kpi{border-radius:22px;padding:24px}
+.btn{border-radius:999px;padding:8px 18px}.btn.s{border-radius:999px;padding:5px 13px}.btn.p{background:var(--gb);color:#fff;border-color:transparent;box-shadow:0 10px 22px -12px rgba(5,75,135,.8)}.btn.p:hover{background:var(--gb)}
+.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.iconbtn{width:42px;height:42px}
+.rolesel span,.who>span:last-child{display:none}
+.rolesel select{border-radius:999px;padding:8px 12px;min-height:42px;max-width:190px}
+.who .av{width:42px;height:42px;background:var(--gb);color:#fff}
+/* the pill menu and the list each item opens */
+#nav{overflow:visible}
+@media (min-width:641px){.subtabs{display:none}
+ #nav{background:var(--navy);border-radius:999px;padding:5px;gap:2px;flex:none;margin-right:auto}
+ #nav .ng{color:rgba(255,255,255,.76);border-radius:999px;min-height:36px;padding:6px 16px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;background:transparent}
+ #nav .ng svg{width:11px;height:11px;opacity:.6}
+ #nav .ng:hover,#nav .ng[aria-expanded="true"]{background:rgba(255,255,255,.1);color:#fff}
+ #nav .ng[aria-current="true"]{background:var(--go);color:var(--oink);font-weight:600}#nav .ng[aria-current="true"] svg{opacity:.9}}
+/* on a computer the menu sits midway between the logo and the tools, with the same gap on both sides */
+@media (min-width:981px){#nav{margin:0 auto}.top .tr{margin-left:0}}
+@media (min-width:641px) and (max-width:980px){#nav{order:3;align-self:flex-start;max-width:100%;overflow-x:auto}.top{padding:10px 18px;border-radius:22px 22px 0 0}}
+#navdd{position:fixed;z-index:60;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 48px -16px rgba(12,18,48,.35);display:flex;flex-direction:column;gap:2px}#navdd[hidden]{display:none}
+#navdd button{display:flex;align-items:center;gap:11px;border:0;background:transparent;border-radius:12px;padding:9px 12px;min-height:40px;cursor:pointer;text-align:left;font-weight:500;color:var(--ink);width:100%}#navdd button svg{color:var(--muted);width:16px;height:16px;flex:none}
+#navdd button:hover,#navdd button:focus-visible{background:var(--greybg)}#navdd button.cur{background:var(--soft);color:var(--brand)}#navdd button.cur svg{color:var(--brand)}
+#navdd hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+/* Home */
+.hh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.hh .lead{margin:2px 0 0}
+.hh .rb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--ink)}.hh .rb:hover{background:var(--greybg)}
+.kx{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kxc{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg));border:1px solid var(--line);border-radius:22px;padding:20px 20px 0;display:flex;flex-direction:column;min-width:0;min-height:216px;overflow:hidden;box-shadow:var(--shadow)}
+.kxc .kh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.kxc .ki{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);flex:none;background:var(--panel)}.kxc .ki svg{width:13px;height:13px}.kxc .ki.r{color:var(--red)}.kxc .ki.b{color:var(--brand)}.kxc .ki.g{color:var(--green)}
+.kxc .kv2{font-size:27px;line-height:1.15;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:12px;white-space:nowrap}.kxc .kv2 i{font-style:normal;font-size:16px;color:var(--muted);font-weight:400;margin-right:4px}.kxc .kv2 small{font-size:15px;color:var(--muted);font-weight:400;margin-left:5px;letter-spacing:0}
+.kxc .ks{color:var(--muted);font-size:12px;margin-top:5px}.kxc .ks b{font-weight:600}.kxc .ks b.r{color:var(--red)}.kxc .ks b.g{color:var(--green)}.kxc .ks b.b{color:var(--brand)}
+.kxc .kz{margin-top:auto;padding-top:14px}
+.kbars{display:flex;align-items:flex-end;gap:9px;height:74px;padding:0 4px}.kbars i{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#c5dcf2,#e6f0fa);min-height:6px}.kbars i.on{background:var(--go)}
+.kbl{display:flex;gap:9px;padding:4px 4px 10px}.kbl span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.kspark{display:block;width:calc(100% + 40px);margin:0 -20px;height:92px}
+.kpeople{display:flex;align-items:center;gap:10px;padding-bottom:18px}.kpeople .av{margin-left:-10px;border:2px solid var(--panel);width:36px;height:36px}.kpeople .av:first-child{margin-left:0}.kpeople button{margin-left:auto}
+.ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}.ktiles div{background:var(--greybg);border-radius:14px 14px 0 0;padding:10px 10px 12px;min-width:0}.ktiles b{display:block;font-size:15px;font-weight:600}.ktiles small{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ktiles div.on{background:var(--gb);color:#fff;padding-top:16px}.ktiles div.on small{color:rgba(255,255,255,.82)}
+.kxc .go{position:absolute;right:16px;top:60px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:7px 13px;cursor:pointer}
+.fl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fl>b{font-weight:600;font-size:13.5px;display:inline-flex;gap:8px;align-items:center;margin-right:6px}.fl>b i{font-style:normal;background:var(--navy);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:11.5px}
+.fl select,.fl input{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;min-height:42px;color:var(--ink);font-size:13px;flex:1;min-width:150px;max-width:none;width:auto}
+.fx{position:relative;background:var(--navy);color:#fff;border-radius:28px;padding:26px 24px 24px;display:grid;gap:18px 22px;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.fx .fxh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}.fx h2{font-size:15.5px;font-weight:600;color:#fff}
+.fxt{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:2px;background:var(--bg);border-radius:0 0 22px 22px;padding:0 8px 8px}
+.fxt::before,.fxt::after{content:"";position:absolute;top:0;width:22px;height:22px}.fxt::before{left:-22px;background:radial-gradient(circle at 0 100%,transparent 21.5px,var(--bg) 22px)}.fxt::after{right:-22px;background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px)}
+.fxt button{border:0;background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;min-height:38px;cursor:pointer;font-weight:500;font-size:13px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.fxt button b{font-weight:600;color:var(--muted)}.fxt button[aria-pressed="true"]{background:var(--go);color:var(--oink);font-weight:600}.fxt button[aria-pressed="true"] b{color:var(--oink);background:rgba(5,42,78,.14);border-radius:999px;padding:0 7px}
+.fx .va{border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}.fx .va:hover{background:rgba(255,255,255,.1)}
+.fxl{display:flex;flex-direction:column;gap:6px;max-height:330px;overflow:auto}
+.fxr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;border:0;background:rgba(255,255,255,.035);color:#fff;border-radius:18px;padding:9px 16px 9px 9px;cursor:pointer;min-height:60px}
+.fxr:hover{background:rgba(255,255,255,.08)}.fxr[aria-pressed="true"]{background:var(--gb);box-shadow:0 14px 26px -14px rgba(18,105,184,.9)}
+.fxr .av{width:38px;height:38px}.fxr b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fxr small{color:rgba(255,255,255,.62);font-size:11.5px}
+.fxr .st{font-size:11.5px;font-weight:600;border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.1);white-space:nowrap}.fxr[aria-pressed="true"] .st{background:#fff;color:#052a4e}
+.fxr .am{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.fxd{background:linear-gradient(140deg,#1470c2,#0a5296 55%,#074279);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.fxd small{display:block;color:rgba(255,255,255,.72);font-size:11.5px;font-weight:400}
+.fxd .dh{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;align-items:start}.fxd .dh b{font-size:17px;font-weight:600;letter-spacing:-.01em}.fxd .dh .big{font-size:21px;font-weight:500}
+.fxd .dh .st{font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.16);margin-left:8px;vertical-align:middle}
+.fxd .dh .who2{display:flex;gap:9px;align-items:center;margin-top:3px}.fxd .dh .who2 b{font-size:13px;display:block}.fxd .dh .who2 .av{width:34px;height:34px}
+.fxd .dt{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.fxd .dt>*{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;min-width:0;min-height:86px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-align:left}
+.fxd .dt b{display:block;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fxd .dt button{border:1.5px dashed rgba(255,255,255,.4);background:transparent;cursor:pointer;align-items:center;justify-content:center;gap:4px;font-weight:500;font-size:12px}.fxd .dt button:hover{background:rgba(255,255,255,.08)}.fxd .dt button svg{width:18px;height:18px}
+.fxd .df{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;margin-top:auto}.fxd .df>div{display:flex;gap:30px;flex-wrap:wrap}.fxd .df b{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.fxd .df .rb2{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.fxd .df .rb2:hover{background:rgba(255,255,255,.12)}
+.fxd .df .w{border:0;border-radius:999px;background:var(--go);color:var(--oink);font-weight:600;padding:11px 22px;cursor:pointer;min-height:42px}
+.fx .none{grid-column:1/-1;color:rgba(255,255,255,.72);padding:6px 2px 10px}
+.more{display:flex;gap:8px;flex-wrap:wrap}.more button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 15px;min-height:38px;cursor:pointer;font-weight:500;color:var(--muted)}.more button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+@media (max-width:1200px){.kx{grid-template-columns:1fr 1fr}.fx{grid-template-columns:1fr}.fxl{max-height:none}}
+@media (max-width:640px){body{padding:0}.top,main{border-radius:0}main{padding:14px!important}.kx{grid-template-columns:1fr;gap:12px}.kxc{min-height:0}.fx{padding:64px 14px 14px;border-radius:22px}.fxt{max-width:calc(100% - 40px)}.fxt button{padding:6px 10px;font-size:12px}.fxd{padding:16px}.fxd .dh{grid-template-columns:1fr}.fxd .dt{grid-template-columns:1fr 1fr}.fxr{grid-template-columns:auto minmax(0,1fr) auto}.fxr .st{display:none}.fl select,.fl input{min-width:100%}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="logo"><img class="lg-l" src="logo.png" alt="Capital Pride Infra Projects" draggable="false"><img class="lg-d" src="logo-dark.png" alt="Capital Pride Infra Projects" draggable="false"></div>
   <nav id="nav" aria-label="Main menu"></nav>
-  <div class="tr"><label class="rolesel"><span>Viewing</span><select id="role" onchange="setRole(this.value)"><option value="admin">Office web app</option><option value="assoc">Associate mobile app</option><option value="cust">Customer mobile app</option><option value="join">Joining form (mobile)</option></select></label><button class="iconbtn" id="gear" aria-label="Settings" title="Settings" onclick="goNav('wa')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button class="iconbtn" id="bell" aria-haspopup="dialog" onclick="bellToggle(event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i id="bellc"></i></button><div class="who"><span class="av" id="av"></span><span><b id="whon"></b><small id="whor"></small></span></div></div>
+  <div class="tr"><label class="rolesel"><span>Viewing</span><select id="role" onchange="setRole(this.value)"><option value="admin">Office web app</option><option value="assoc">Associate mobile app</option><option value="cust">Customer mobile app</option><option value="join">Joining form (mobile)</option></select></label><button class="iconbtn" id="gear" aria-label="Settings" title="Settings" aria-haspopup="menu" onclick="navMenu(this,'Settings',event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button class="iconbtn" id="bell" aria-haspopup="dialog" onclick="bellToggle(event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i id="bellc"></i></button><div class="who"><span class="av" id="av"></span><span><b id="whon"></b><small id="whor"></small></span></div></div>
 </header>
 <main id="main"></main>
 <nav id="mnav" aria-label="Main menu" hidden></nav>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Receipt" onclick="if(event.target===this)closeRc()" onkeydown="if(event.key==='Escape')closeRc()"></div>
 <div id="toast" class="toast" hidden role="status"></div>
+<div id="navdd" hidden role="menu"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='1.3';
+const APP_VERSION='2.0';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -675,6 +756,15 @@ const NAV=[['Home'],['dash','Home','home'],['notify','Announcements','bell'],['s
 const PV=['layout','projects','docs','v360'];
 function setRole(r){S.role=r;render()}
 function goNav(v){S.more=false;S.bkMode='list';S.bkDone=null;go(v)}
+/* one small list that drops below a button: the pages of a menu item, or the things you can create */
+function ddClose(){const d=$('#navdd');if(!d||d.hidden)return;d.hidden=true;d.innerHTML='';document.querySelectorAll('[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function ddOpen(btn,items,ev){if(ev)ev.stopPropagation();const d=$('#navdd'),was=btn.getAttribute('aria-expanded')==='true';ddClose();if(was)return;DD=items;
+ d.innerHTML=items.map((x,i)=>x?`<button role="menuitem" class="${x[3]?'cur':''}" onclick="ddPick(${i})">${ic(x[1])}<span>${x[0]}</span></button>`:'<hr>').join('');d.hidden=false;
+ const r=btn.getBoundingClientRect();d.style.top=Math.round(r.bottom+8)+'px';d.style.left=Math.round(Math.max(8,Math.min(innerWidth-d.offsetWidth-8,r.left)))+'px';btn.setAttribute('aria-expanded','true');const f=d.querySelector('button.cur')||d.querySelector('button');if(f)f.focus()}
+let DD=[];function ddPick(i){const x=DD[i];ddClose();if(x)x[2]()}
+function navMenu(btn,name,ev){const g=navGroups().find(x=>x.name===name);if(!g)return;ddOpen(btn,g.pages.map(p=>[p[1],p[2],()=>{if(p[0]==='pnew')S.np=null;goNav(p[0])},S.view===p[0]]),ev)}
+function homeMenu(btn,ev){ddOpen(btn,[['New booking','user',()=>{newBk();go('booking')}],['Client receipt','in',()=>{S.vch.credits=0;S.vf={};go('credits')}],['Block a plot','map',()=>go('layout')],null,['Add associate','team',()=>{S.master='Associate';S.step=0;go('master')}],['Associate voucher','out',()=>{S.vch.debits=0;S.vf={};go('debits')}],['Traveller voucher','globe',()=>{S.vch.debits=1;S.vf={};go('debits')}],null,['Send an update','bell',()=>go('notify')]],ev)}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#navdd'))ddClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});addEventListener('resize',ddClose);
 const GI={Home:'home',Projects:'grid',Sales:'cal',Team:'team',Accounts:'rupee',WhatsApp:'chat',Rules:'list'};
 function go(v){S.view=v;render();$('#main').scrollTop=0}
 function set(path,val,full){const k=path.split('.');let o=S;while(k.length>1)o=o[k.shift()];o[k[0]]=val;if(full)render()}
@@ -707,15 +797,36 @@ const avc=n=>`<span class="av t${[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%5}">$
 function donut(){const all=projects.flatMap(p=>p.units),tot=all.length,R=70,C=2*Math.PI*R;let off=0;const segs=STAT.map(x=>({x,n:all.filter(u=>u.status===x).length})).filter(o=>o.n);
  const arcs=segs.map(o=>{const len=o.n/tot*C,g=segs.length>1?2.5:0;const a=`<circle r="${R}" cx="90" cy="90" style="fill:none;stroke:var(--d-${o.x});stroke-width:22" stroke-dasharray="${Math.max(0,len-g)} ${C-Math.max(0,len-g)}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${o.x}: ${o.n} plots</title></circle>`;off+=len;return a}).join('');
  return `<div class="card"><div class="row sb"><h2>Plot status</h2><button class="btn s" onclick="go('plist')">Open projects</button></div><div class="donut"><svg viewBox="0 0 180 180" role="img" aria-label="Plot status across all projects">${arcs}<text x="90" y="88" text-anchor="middle" style="font:650 28px var(--disp);fill:var(--ink)">${tot}</text><text x="90" y="108" text-anchor="middle" style="font:13px var(--body);fill:var(--muted)">plots</text></svg><div class="legend">${segs.map(o=>`<div><span><i style="background:var(--d-${o.x})"></i>${o.x}</span><b>${o.n}</b></div>`).join('')}</div></div></div>`}
-V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due)),col=sum(bookings.map(paidOf)),fu=followups(),ods=fu.filter(x=>x.r.st==='Overdue'),od=sum(ods.map(x=>x.r.due));
- const kpi=(i,l,v,sub,tone)=>`<div class="kpi"><div class="chip ${tone}">${ic(i)}</div><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
- return `<div class="row sb"><div><h1>Welcome back</h1><p class="lead">Where Capital Pride stands today, ${fd(TODAY)}.</p></div><button class="btn p" onclick="go('notify')">${ic('bell')}Send an update</button></div>
- <div class="qa" role="group" aria-label="Quick actions">${[['user','Create client','New booking and client ID',"newBk();go('booking')"],['team','Add associate','New associate ID',"S.master='Associate';S.step=0;go('master')"],['in','Client receipt','Record a payment received',"S.vch.credits=0;S.vf={};go('credits')"],['out','Associate voucher','Pay commission or incentives',"S.vch.debits=0;S.vf={};go('debits')"],['globe','Associate to traveller voucher','Assign an associate to a travel bill',"S.vch.debits=1;S.vf={};go('debits')"],['map','Block a plot','Hold a plot for a customer',"go('layout')"]].map(a=>`<button onclick="${a[3]}"><span class="chip b">${ic(a[0])}</span><span><b>${a[1]}</b><small>${a[2]}</small></span></button>`).join('')}</div>
- <div class="kpis">${kpi('rupee','Collected',inr(col),Math.round(col/booked*100)+'% of '+inr(booked)+' booked','g')}${kpi('cal','Balance receivable',inr(booked-col),bookings.length+' active bookings','b')}${kpi('bell','Overdue',inr(od),ods.length+(ods.length===1?' instalment':' instalments')+' past due','r')}${kpi('map','Plots available',all.filter(u=>u.status==='Available'&&aOK(u)).length,'of '+all.length+' across '+projects.length+' projects'+(all.some(u=>!aOK(u))?' · '+all.filter(u=>!aOK(u)).length+' waiting for area':''),'')}</div>
- <div class="dgrid">${collChart()}${donut()}</div>
- <div class="dgrid"><div class="card"><div class="row sb"><h2>Payment follow-ups</h2><button class="btn s" onclick="go('remind')">View all</button></div><div>${fu.map(({b,r})=>`<div class="person">${avc(b.name)}<div><b>${esc(b.name)}</b><small>${esc(P(b.pid).name)} · unit ${b.unit} · ${r.label} · due ${fd(r.date)} · ${esc(A(b.seller).name)}</small></div><div class="amt">${inr(r.due)}<br>${pill(r.st)}</div></div>`).join('')||'<span style="color:var(--muted)">Nothing is due in the next 7 days.</span>'}</div></div>
- <div class="card"><div class="row sb"><h2>Updates for office staff</h2><button class="btn s" onclick="go('notify')">View all</button></div><div>${nRows('staff').slice(0,3).join('')||'<span style="color:var(--muted)">No updates yet.</span>'}</div></div></div>
- <div class="dgrid" style="grid-template-columns:1fr"><div class="card"><h2>Recent activity</h2><div>${[...audit].sort((a,b)=>b.when-a.when).slice(0,5).map(e=>`<div class="person"><div><b style="font-weight:500">${esc(e.text)}</b><small>${esc(P(e.pid).name)} · plot ${e.no} · ${esc(e.by)} · ${fd(e.when)}</small></div></div>`).join('')}</div></div></div>`};
+V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due)),col=sum(bookings.map(paidOf)),fuAll=followups(),ods=fuAll.filter(x=>x.r.st==='Overdue'),od=sum(ods.map(x=>x.r.due));
+ const rs=n=>{const t=inr(n);return '<i>'+t[0]+'</i>'+t.slice(1)},arrow='<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+ /* figure 2: what falls due in the next 30 days, with the coming six months as bars */
+ const rows=bookings.flatMap(b=>sched(b).filter(r=>r.due>0).map(r=>({b,r}))),in30=rows.filter(x=>{const n=daysBetween(TODAY,x.r.date);return n>=0&&n<=30}),d30=sum(in30.map(x=>x.r.due));
+ const nx=[];for(let k=0;k<6;k++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+k,1);nx.push({d,v:sum(rows.filter(x=>x.r.date.getFullYear()===d.getFullYear()&&x.r.date.getMonth()===d.getMonth()&&x.r.date>=TODAY).map(x=>x.r.due))})}
+ const nmx=Math.max(1,...nx.map(m=>m.v)),bars=`<div class="kbars" role="img" aria-label="Amounts falling due in each of the next six months">${nx.map(m=>`<i class="${m.v===nmx?'on':''}" style="height:${Math.max(8,Math.round(m.v/nmx*100))}%" title="${MON[m.d.getMonth()]} · ${inr(m.v)}"></i>`).join('')}</div><div class="kbl" aria-hidden="true">${nx.map(m=>`<span>${MON[m.d.getMonth()]}</span>`).join('')}</div>`;
+ /* figure 3: collected, with the running total over the last six months as a line */
+ const pays=bookings.flatMap(b=>b.payments.filter(x=>!x.other)),pts=[];for(let k=5;k>=0;k--){const e=new Date(TODAY.getFullYear(),TODAY.getMonth()-k+1,1);pts.push(sum(pays.filter(x=>x.date<e).map(x=>x.amount)))}
+ const lo=Math.min(...pts),hi=Math.max(...pts,lo+1),X=i=>12+i*(276/5),Y=v=>70-(v-lo)/(hi-lo)*52,path=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' '),thisM=sum(pays.filter(x=>x.date.getFullYear()===TODAY.getFullYear()&&x.date.getMonth()===TODAY.getMonth()).map(x=>x.amount));
+ const spark=`<svg class="kspark" viewBox="0 0 300 92" preserveAspectRatio="none" role="img" aria-label="Total collected at the end of each of the last six months"><defs><linearGradient id="kg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1269b8" stop-opacity=".22"/><stop offset="1" stop-color="#1269b8" stop-opacity="0"/></linearGradient></defs><path d="${path} L288 92 L12 92 Z" fill="url(#kg)"/><path d="${path}" fill="none" stroke="#1269b8" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${pts.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" fill="#1269b8"/>`).join('')}</svg>`;
+ const odn=[...new Set(ods.map(x=>x.b.name))],people=`<div class="kpeople">${odn.slice(0,4).map(avc).join('')||'<span class="ks" style="margin:0">Nobody is overdue.</span>'}${odn.length?`<button class="btn s" onclick="go('remind')">Follow up</button>`:''}</div>`;
+ const ok=all.filter(u=>u.status==='Available'&&aOK(u)).length,wait=all.filter(u=>!aOK(u)).length,n=s=>all.filter(u=>u.status===s).length;
+ const tiles=`<div class="ktiles"><div><small>Blocked</small><b>${n('Blocked')}</b></div><div class="on"><small>Available</small><b>${ok}</b></div><div><small>Booked</small><b>${n('Booked')+n('Sold')+n('Registered')}</b></div></div>`;
+ const kx=(l,i,tone,v,sub,z,x='')=>`<div class="kxc"><div class="kh"><span>${l}</span><span class="ki ${tone}">${ic(i)}</span></div><div class="kv2">${v}</div><div class="ks">${sub}</div>${x}<div class="kz">${z}</div></div>`;
+ /* one filter row, then the dark panel */
+ const f=S.dfu||(S.dfu={tab:'All',sel:null,pid:'',q:'',more:''}),q=f.q.trim().toLowerCase(),base=fuAll.filter(x=>(!f.pid||x.b.pid===f.pid)&&(!q||(x.b.name+' '+x.b.clientId+' '+x.b.id).toLowerCase().includes(q))),fu=base.filter(x=>f.tab==='All'||x.r.st===f.tab),nf=(f.pid?1:0)+(q?1:0)+(f.tab!=='All'?1:0);
+ const key=x=>x.b.id+'|'+x.r.label,cur=fu.find(x=>key(x)===f.sel)||fu[0],tabs=[['All','All due'],['Due soon','Due soon'],['Overdue','Overdue']];
+ const days=r=>{const k=daysBetween(TODAY,r.date);return k<0?Math.abs(k)+(k===-1?' day':' days')+' overdue':k===0?'Due today':'In '+k+(k===1?' day':' days')};
+ const det=cur?(()=>{const b=cur.b,r=cur.r,paid=paidOf(b);return `<div class="fxd"><div class="dh"><div><small>Booking details</small><span class="big"># ${esc(b.clientId||b.id)}</span><span class="st">${r.st}</span></div><div><small>Project</small><b>${esc(P(b.pid).name)}</b><small>Unit ${b.unit}</small></div><div><small>Customer</small><div class="who2">${avc(b.name)}<span><b>${esc(b.name)}</b><small>${esc(A(b.seller).name)}</small></span></div></div></div>
+  <div class="dt"><div><small>${esc(r.label)}</small><b>${inr(r.due)}</b></div><div><small>Paid so far</small><b>${inr(paid)}</b></div><div><small>After this instalment</small><b>${inr(Math.max(0,b.total-paid-r.due))}</b></div><button onclick="S.vch.credits=0;S.vf={};go('credits')">${ic('plus')}Add receipt</button></div>
+  <div class="df"><div><span><small>Total</small><b>${inr(b.total)}</b></span><span><small>Paid</small><b>${inr(paid)}</b></span><span><small>Balance due</small><b>${inr(b.total-paid)}</b></span></div><span class="row"><button class="rb2" aria-label="Open the statement" title="Statement" onclick="S.rep=0;S.repSel.b='${b.id}';go('reports')">${ic('doc')}</button><button class="rb2" aria-label="Open reminders" title="Reminders" onclick="go('remind')">${ic('cal')}</button><button class="w" onclick="S.vch.credits=0;S.vf={};go('credits')">Record receipt</button></span></div></div>`})():'';
+ const panel=`<section class="fx" aria-label="Payment follow-ups"><div class="fxt" role="group" aria-label="Show">${tabs.map(t=>`<button aria-pressed="${f.tab===t[0]}" onclick="S.dfu.tab='${t[0]}';S.dfu.sel=null;render()">${t[1]} <b>${base.filter(x=>t[0]==='All'||x.r.st===t[0]).length}</b></button>`).join('')}</div>
+  <div class="fxh"><h2>Payment follow-ups</h2><button class="va" aria-label="Open all reminders" title="All reminders" onclick="go('remind')">${arrow}</button></div>
+  ${fu.length?`<div class="fxl">${fu.map(x=>`<button class="fxr" aria-pressed="${x===cur}" onclick="S.dfu.sel='${key(x)}';render()">${avc(x.b.name)}<span style="min-width:0"><b># ${esc(x.b.clientId||x.b.id)} · ${esc(x.b.name)}</b><small>${days(x.r)}</small></span><span class="st">${x.r.st}</span><span class="am">${inr(x.r.due)}</span></button>`).join('')}</div>${det}`:`<div class="none">No payment matches these filters.</div>`}</section>`;
+ const extra=f.more==='chart'?collChart():f.more==='act'?`<div class="card"><h2>Recent activity</h2><div>${[...audit].sort((x,y)=>y.when-x.when).slice(0,6).map(e=>`<div class="person"><div><b style="font-weight:500">${esc(e.text)}</b><small>${esc(P(e.pid).name)} · plot ${e.no} · ${esc(e.by)} · ${fd(e.when)}</small></div></div>`).join('')}</div></div>`:'';
+ return `<div class="hh"><div><h1>Overview</h1><p class="lead">Collections, dues and plots across Capital Pride, ${fd(TODAY)}.</p></div><div class="row"><button class="rb" aria-label="Send an update" title="Send an update" onclick="go('notify')">${ic('bell')}</button><button class="btn p" id="hcreate" aria-haspopup="menu" aria-expanded="false" onclick="homeMenu(this,event)">${ic('plus')}Create</button></div></div>
+ <div class="kx">${kx('Overdue','info','r',rs(od),`<b class="r">${ods.length}</b> ${ods.length===1?'instalment':'instalments'} past due`,people)}${kx('Due in the next 30 days','cal','b',rs(d30),`<b class="b">${in30.length}</b> ${in30.length===1?'instalment':'instalments'} to collect`,bars)}${kx('Collected','rupee','g',rs(col),`<b class="g">${inr(thisM)}</b> so far in ${MON[TODAY.getMonth()]}`,spark)}${kx('Plots available','map','',ok+'<small>of '+all.length+'</small>',projects.length+' projects'+(wait?' · '+wait+' waiting for area':''),tiles,`<button class="go" onclick="go('plist')">Open projects</button>`)}</div>
+ <div class="fl" role="group" aria-label="Filters"><b>Active filters <i>${nf}</i></b><select aria-label="Project" onchange="S.dfu.pid=this.value;S.dfu.sel=null;render()"><option value="">All projects</option>${projects.map(p=>`<option value="${p.id}" ${f.pid===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><select aria-label="Status" onchange="S.dfu.tab=this.value;S.dfu.sel=null;render()">${tabs.map(t=>`<option value="${t[0]}" ${f.tab===t[0]?'selected':''}>${t[0]==='All'?'All statuses':t[1]}</option>`).join('')}</select><input type="search" id="hq" aria-label="Search by customer or client ID" placeholder="Customer or client ID" value="${esc(f.q)}" onchange="S.dfu.q=this.value;S.dfu.sel=null;render()"></div>
+ ${panel}
+ <div class="more" role="group" aria-label="More on this screen">${[['chart','Collections by month'],['act','Recent activity']].map(m=>`<button aria-pressed="${f.more===m[0]}" onclick="S.dfu.more=S.dfu.more==='${m[0]}'?'':'${m[0]}';render()">${m[1]}</button>`).join('')}</div>${extra}`};
 V.plist=()=>head('Projects','Open a project to see its live plot layout, units, documents and 360° view.',`<button class="btn p" onclick="S.np=null;go('pnew')">New project</button>`)+
  `<div class="pcards">${projects.map((p,i)=>{const n=p.units.length;return `<button class="pcard" onclick="S.pid='${p.id}';go('layout')"><div class="cover">${sceneSvg(T.scenes[i%T.scenes.length],i)}<span class="pill">${p.type}</span></div><div><b class="t">${esc(p.name)}</b><div class="m">${p.addr} · ${p.approved}</div></div>
  <div class="row sb"><span><b style="font-size:17px;font-weight:650">${inr(p.rate)}</b> <span class="m">per ${p.unit}</span></span><span class="pill g">${cnt(p,'Available')} of ${n} available</span></div>
@@ -1618,7 +1729,7 @@ function render(){saveSoon();sweep();{const cb=S.role==='cust'&&(bookings.find(x
  $('#whon').textContent=nm;$('#whor').textContent=rl;$('#av').textContent=nm.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();bellCount();if(BELL.open)bellDraw()}$('#role').value=S.role;$('#gear').hidden=S.role!=='admin';$('#gear').classList.remove('on');const nav=$('#nav');
  if(S.role!=='admin'){nav.hidden=true;$('#mnav').hidden=true;$('#main').innerHTML=(S.role==='join'?joinView():mobileView())+`<p class="foot" style="text-align:center">Version ${APP_VERSION} · Prototype · sample data</p>`;document.querySelectorAll('canvas.rlc[data-m]').forEach(c=>rlPaint(c,P(c.dataset.pid),{sel:S.msel}));mHook();if(S.role==='assoc')setTimeout(leadAlarmCheck,50);return}
  nav.hidden=false;const gs=navGroups(),cg=gs.find(g=>g.pages.some(p=>p[0]===S.view))||gs[0],tabs=cg.pages.filter(p=>p[0]!=='plist'&&p[0]!=='pnew');
- $('#gear').classList.toggle('on',cg.name==='Settings');nav.innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button class="ng" aria-current="${g===cg}" onclick="goNav('${g.pages[0][0]}')">${g.name}</button>`).join('');
+ $('#gear').classList.toggle('on',cg.name==='Settings');nav.innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button class="ng" aria-current="${g===cg}" aria-haspopup="menu" aria-expanded="false" onclick="navMenu(this,'${g.name}',event)">${g.name}<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`).join('');ddClose();
  $('#mnav').hidden=false;$('#mnav').innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button aria-current="${g===cg}" onclick="goNav('${g.pages[0][0]}')">${ic(GI[g.name])}${g.name}</button>`).join('');
  $('#main').innerHTML=`<div class="page">${tabs.length>1&&S.view!=='plist'&&S.view!=='pnew'?`<div class="subtabs">${tabs.map(p=>`<button ${S.view===p[0]?'aria-current="page"':''} onclick="goNav('${p[0]}')">${ic(p[2])}${p[1]}</button>`).join('')}</div>`:''}${V[S.view]()}</div><p class="foot">Version ${APP_VERSION} · Prototype · all names and figures are sample data.</p>`;if(S.view==='v360')bind360();if(S.view==='layout'){if(L.sel&&!U(S.pid,L.sel))L.sel=null;lDraw();{const m=$('#lmap'),x=L.sx||0,y=L.sy||0;lPan(m);m.scrollLeft=x;m.scrollTop=y}$('#ldet').innerHTML=lDetail();if(L.act==='block')lEnd()}if(S.view==='wa')$('#wprev').textContent=fillT()}
 /* ---------- keep data in this browser ---------- */

@@ -3,6 +3,19 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.0 - 18 Dec 2026
+
+New look for the office web app.
+
+- Full width: the app now sits on one white rounded sheet that fills the screen.
+- Top bar: the logo, a dark pill menu, round tool buttons and the profile circle. The menu sits midway between the logo and the tools.
+- Main options, then sub-options: the screen shows only Home, Projects, Sales, Team and Accounts. Clicking one opens a short list of its pages. The row of tabs that used to sit under the top bar is gone on a computer. The gear icon opens the settings pages the same way. On a phone the bottom menu and the tabs stay as they were.
+- Home is now "Overview": a title row with one Create button (it opens the list of things you can create), four figure cards with a small chart each (Overdue, Due in the next 30 days, Collected, Plots available), one filter row (project, status, customer or client ID) and one dark panel for payment follow-ups.
+- Follow-ups panel: the list is on the left and the chosen booking on the right, with the instalment due, paid so far, the balance after this instalment, an Add receipt tile, totals, and buttons for the statement, reminders and Record receipt.
+- Collections by month and Recent activity open from two small buttons under the panel instead of always being on the screen. The plot status ring and the "Updates for office staff" list are no longer on Home; plot counts are on the Plots available card and updates are under Home > Announcements.
+- Colours come from the logo: navy for the menu, the dark panel and text; blue for main buttons, the selected row and charts; orange for the current menu item, the active tab and highlights.
+- Every other screen keeps its own content and takes the new top bar, full width, colours, rounded cards and pill buttons.
+
 ## Version 1.3 - 17 Dec 2026
 - Top bar: on a computer the menu (Home, Projects, Sales, Team, Accounts) now sits in the centre of the bar, with the logo on the left and the Viewing box, bell and profile on the right.
 

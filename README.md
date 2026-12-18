@@ -2,7 +2,7 @@
 
 Clickable demo of the Capital Pride Infra Projects application: the office web app, the directors and associates app, the customer app and a sample joining form.
 
-**Current version: 1.3** (see `CHANGELOG.md`)
+**Current version: 2.0** (see `CHANGELOG.md`)
 
 This repository is private. The demo is not published anywhere. Open `index.html` through a local web server to use it (see "Run it on your computer").
 
