@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.9 - 19 Dec 2026
+- Overview, Quick actions: the tiles are now easy to tell apart. They are arranged in three groups side by side, each with its own heading and colour: Sales (orange), Money (green) and Team (blue).
+- Sales: New booking, Block a plot, Plot availability. Money: Client receipt, Associate voucher, Statements and reports. Team: Add associate, Joining requests (new), Send an update.
+- Each tile says in a few words what it does, and the live figure sits apart on the right as a small label, for example "62 available", "2 due now" or "1 new".
+
 ## Version 2.8 - 19 Dec 2026
 - Overview: the dark panel is now a work area that opens on Quick actions, the things done many times a day, one click each: New booking, Client receipt, Block a plot, Plot availability, Add associate, Associate voucher, Statements and reports, and Send an update.
 - Each quick action carries a live figure, for example how many plots can be booked, how many payments are due now, how many joining requests are waiting and how much commission is to be paid.
