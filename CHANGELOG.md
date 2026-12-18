@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.11 - 19 Dec 2026
+- Overview, Quick actions: the eight tiles are now orange, the orange of the logo, with navy text and a navy icon badge, so they stand clear of the dark panel instead of blending into it.
+
 ## Version 2.10 - 19 Dec 2026
 - Overview, Quick actions: back to the Version 2.8 arrangement of eight tiles in two rows. The three colour-coded groups from Version 2.9 are removed.
 
