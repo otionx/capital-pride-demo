@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.10 - 19 Dec 2026
+- Overview, Quick actions: back to the Version 2.8 arrangement of eight tiles in two rows. The three colour-coded groups from Version 2.9 are removed.
+
 ## Version 2.9 - 19 Dec 2026
 - Overview, Quick actions: the tiles are now easy to tell apart. They are arranged in three groups side by side, each with its own heading and colour: Sales (orange), Money (green) and Team (blue).
 - Sales: New booking, Block a plot, Plot availability. Money: Client receipt, Associate voucher, Statements and reports. Team: Add associate, Joining requests (new), Send an update.
