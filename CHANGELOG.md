@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.5 - 19 Dec 2026
+- Overview, Needs attention list: each row now shows only a name and one short line, for example "Sridhar Rao" and "EMI 6 of 12 · 4 days overdue", with the amount on the right where there is one. The long sentences and the status labels are gone from the list; the full details and the status still show on the card to the right when a row is chosen.
+- The list's scroll bar is now a thin, quiet bar that matches the dark panel.
+
 ## Version 2.4 - 19 Dec 2026
 - Overview: the shortcut buttons beside the title (New booking, Client receipt, Block a plot, Add associate) are removed to keep the title row clean. The same actions are in the Create button.
 
