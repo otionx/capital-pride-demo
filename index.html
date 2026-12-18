@@ -402,9 +402,9 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .fxd .ab{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:0 20px;height:clamp(36px,5.2vh,42px);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}.fxd .ab:hover{background:rgba(255,255,255,.12)}.fxd .ab.w{background:var(--go);border-color:transparent;color:var(--oink);font-weight:600}
 .hh .more button{min-height:38px}
 @media (max-width:640px){.hh .more{order:3;width:100%}.fxd .df{justify-content:flex-start}}
-/* the list in the dark panel: a name and one short line per row, the amount where there is one, and a quiet scroll bar */
-.fxl{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;padding-right:6px}
-.fxl::-webkit-scrollbar{width:6px}.fxl::-webkit-scrollbar-track{background:transparent}.fxl::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:999px}.fxl::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.34)}.fxl::-webkit-scrollbar-button{display:none}
+/* the list in the dark panel: a name and one short line per row, and the amount where there is one. No scroll bar is drawn: the list scrolls with the wheel, touch or the keyboard and fades out at the bottom when there is more */
+.fxl{scrollbar-width:none;-ms-overflow-style:none;padding-right:0;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 34px),transparent);padding-bottom:26px}
+.fxl::-webkit-scrollbar{display:none;width:0;height:0}
 .fxr{background:transparent;gap:14px}.fxr b{font-weight:500;font-size:14px}.fxr small{font-size:12.5px;margin-top:1px}.fxr .am{font-size:14px;font-weight:500;color:rgba(255,255,255,.92)}
 .fxr .fi{width:36px;height:36px}
 /* top bar tools: Collections and Activity (on the Overview), settings, notifications, Create, and the profile circle that switches the app being viewed */
@@ -431,7 +431,7 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.6';
+const APP_VERSION='2.7';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);

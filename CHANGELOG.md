@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.7 - 19 Dec 2026
+- Overview, Needs attention list: no scroll bar is drawn any more. The list still scrolls with the mouse wheel, touch or the keyboard, and it fades out at the bottom when there are more rows below.
+
 ## Version 2.6 - 19 Dec 2026
 - Top bar: Collections, Activity and Create now sit in the top bar, where the "Office web app" box used to be. Create is there on every office screen; Collections and Activity show on the Overview.
 - Switching between the office app, the associate app, the customer app and the joining form moved to the profile circle at the right end of the top bar. Click it and choose.
