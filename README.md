@@ -2,7 +2,7 @@
 
 Clickable demo of the Capital Pride Infra Projects application: the office web app, the directors and associates app, the customer app and a sample joining form.
 
-**Current version: 2.5** (see `CHANGELOG.md`)
+**Current version: 2.6** (see `CHANGELOG.md`)
 
 This repository is private. The demo is not published anywhere. Open `index.html` through a local web server to use it (see "Run it on your computer").
 
@@ -57,6 +57,6 @@ Keep all of these next to `index.html`.
 
 ## Notes for testers
 
-- Use the "Viewing" dropdown to switch between the office app, the associate app, the customer app and the joining form.
+- Click the profile circle at the right end of the top bar to switch between the office app, the associate app, the customer app and the joining form.
 - Receipts: the Print button opens the printer dialog, and "Save as PDF" downloads the receipt.
 - The page loads a web font and the PDF library from public CDNs. Without internet the demo still works, in a fallback font and without "Save as PDF".

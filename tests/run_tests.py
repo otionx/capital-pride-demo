@@ -140,6 +140,13 @@ def test(fn):
     return fn
 
 
+async def view_as(pg, role):
+    """Switch the app being viewed the way a person does: the profile circle, then the choice."""
+    await pg.click("#whob")
+    await pg.click(f"#navdd button >> nth={['admin', 'assoc', 'cust', 'join'].index(role)}")
+    await pg.wait_for_function("r=>S.role===r", arg=role)
+
+
 # ---------------------------------------------------------------- 1. units and pricing
 
 CSV_NO_HEADER_UNIT = (
@@ -451,7 +458,7 @@ async def join_checks(app, step_name):
 
 async def run_join(app, refresh_at=None):
     pg = app.page
-    await pg.select_option("#role", "join")
+    await view_as(pg, "join")
     await join_checks(app, "start")
     await pg.click("#jgo")
     name = await app.ev("()=>J.g.name")
@@ -468,7 +475,7 @@ async def run_join(app, refresh_at=None):
             g = await app.ev("()=>JSON.stringify([J.step,J.role,J.intro,J.g])")
             await app.reload()
             check(await app.ev("()=>S.role") == "admin", "after a refresh the demo opens on the office app")
-            await pg.select_option("#role", "join")
+            await view_as(pg, "join")
             check(await app.ev("()=>JSON.stringify([J.step,J.role,J.intro,J.g])") == g, "the half-done demo form was not kept across the refresh")
             await join_checks(app, f"step {step + 1} after refresh")
         await pg.click("#jnext")
@@ -623,7 +630,7 @@ async def t12_office_bell_and_reminders(app):
 async def t13_customer_view(app):
     """Customer app shows the customer's unit, dues and ledger"""
     pg = app.page
-    await pg.select_option("#role", "cust")
+    await view_as(pg, "cust")
     t = await app.text("#main")
     check("Capital Pride Customer" in t and "Sridhar Rao" in t, "customer home: " + t[:300])
     check("₹" in t, "customer home shows no amounts")
@@ -680,7 +687,7 @@ async def t15_branding_ids_and_separate_storage(app):
         await app.ev("v=>go(v)", v)
         seen.append(await pg.inner_text("body"))
     for r in ("assoc", "cust", "join"):
-        await pg.select_option("#role", r)
+        await view_as(pg, r)
         seen.append(await pg.inner_text("body"))
     check(all(len(x.strip()) > 40 for x in seen), "a screen is empty")
     if OTHER_BRANDS:
