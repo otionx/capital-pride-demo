@@ -113,7 +113,7 @@ try:
     pg.click('#tplay');pg.wait_for_timeout(2600);g=ev("T.guide[0]");ck('guided tour plays to the first stop with its caption',ev("!!T.play&&T.play.i")==0 and near(ev("((PVS.yaw%360)+540)%360-180"),g['yaw'],6) and ev("!document.getElementById('tcap').hidden") and g['text'][:12] in pg.inner_text('#tcap'),ev("[PVS.yaw,PVS.ty]"))
     q=pg.locator('#stage').bounding_box();pg.mouse.click(q['x']+q['width']/2,q['y']+q['height']/2-140);ck('touching the view stops the guided tour',ev("T.play")==None and ev("document.getElementById('tcap').hidden"))
     ev("T.card=null;tCard();T.card='help';tCard()");ck('help card lists the controls','Look around' in pg.inner_text('#tcard'));ev("T.card=null;tCard()")
-    pg.click('.tvnav button[aria-label="Next scene"]');pg.wait_for_function("PW&&PW.ready");ck('next scene',ev("T.scene")==1 and near(ev("PVS.ty"),84));ev("hsOpen(tS().hs.find(h=>h.kind==='link'))");pg.wait_for_function("PW&&PW.ready");ck('scene jump returns',ev("T.scene")==0)
+    pg.click('.tvnav button[aria-label="Next scene"]');pg.wait_for_function("PW&&PW.ready");ck('next scene',ev("T.scene")==1 and near(ev("PVS.ty"),ev("+tS().yaw0")));ev("hsOpen(tS().hs.find(h=>h.kind==='link'))");pg.wait_for_function("PW&&PW.ready");ck('scene jump returns',ev("T.scene")==0)
     pg.click('.seg button:has-text("Edit")');pg.wait_for_function("PW&&PW.ready")
     # publish: the live view fills the whole window and has its own link
     pg.click('#tpub .btn.p');pg.wait_for_function("PW&&PW.ready");pg.wait_for_timeout(400);r=ev("(()=>{const b=document.getElementById('stage').getBoundingClientRect();return [b.left,b.top,b.width,b.height,innerWidth,innerHeight]})()")
