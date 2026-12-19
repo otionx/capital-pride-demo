@@ -44,3 +44,7 @@ Chrome or Chromium must be installed (`CHROME=/path/to/chrome` to choose one). D
 ## 360° studio
 
 `python3 tests/tour_test.py` opens the 360° studio in headless Chrome and checks the spherical viewer: the photo loads, dragging and scrolling move the view, items of each kind can be placed, moved, rotated on X, Y and Z, styled, animated, locked, hidden, undone and saved, a boundary can be drawn and reshaped, and the visitor preview works. It also covers the animation tiles and opening animations, the guided tour, the plot finder and status filter, and publishing with the full-window live view and its link. It needs WebGL, which headless Chrome provides in software.
+
+## Office logic
+
+`python3 tests/logic_test.py` checks receipts and post-dated cheques, TDS on associate payments, traveller vouchers, the ledgers, the Excel plot list with boundaries and road charges, expense heads, the booking discount choice, and backup and restore. It also opens every office page, report, voucher form and master-data form and fails on any script error.

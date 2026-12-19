@@ -3,6 +3,21 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.25 - 19 Dec 2026
+Office logic brought in line with the other build of this app (its Versions 7.6 to 8.6). The interface is not changed: the top bar, the Overview, the pop-ups, the colours and the 360° studio are as they were. The new fields and tables below appear inside the existing pages.
+- Receipts: the associate's name is no longer printed on a client receipt or its PDF; the administrator sees it in a separate box that is not printed. Receipts and vouchers print on A5; ledgers and reports stay on A4 landscape.
+- Client ledger: the printed header lists the rate, unit cost, extra charges, discount and net cost. The associate's name is not printed.
+- Post-dated cheques: a required Cheque date on client receipts and on the booking amount; every cheque goes on the cheque clearance list in Reminders; reminders from 7 days before the date; Remind, Cleared and Bounced. A bounced cheque is taken back out of the client ledger.
+- Associate payment: 5% TDS only on Commission; Incentives and Bonanza are paid in full. The Travel category is removed; travel goes through the traveller vouchers, which now count for the associate.
+- Ledgers: totals at the top of the associate eligibility and payment ledgers. The Traveller, Investor, Landlord, Middleman, Office staff, Site, Office and General expenses ledgers now list their saved vouchers with totals and Print. Plots position report by project, plot by plot.
+- New booking: a Direct booking associate panel, and a choice of where a discount is deducted from (company account or the direct associate's commission).
+- New project from Excel: the company column format (S.No., Plot Number, Square Yards, Plot Facing, North, East, South, West, Status), a real Excel format to download, boundaries shown in the plot details, and extra charges for plots on a 100 ft or 60 ft road. The rule from Version 1.0 still applies: a size is priced only when its unit is clear, otherwise the plot waits for Confirm area.
+- Typed text: single-line text fields put what is typed into capital first letters; references, cheque numbers, PAN, IFSC, e-mail, IDs, vehicle numbers and search boxes are left as typed. The 360° studio's text boxes are left as typed.
+- Master data, Expense heads: Add category for site, general and office expenses.
+- Settings, Rules, Saved data: Download backup and Restore backup. A reset to the sample data downloads a backup first. A backup made by another app is refused.
+- Not brought across: the full joining form. Joining here stays sample-only with fictional details, as set in Version 1.0. The layout drawing fix of the other build's Version 8.7 was already here since Version 1.0 in this app's own form.
+- Tests: `tests/logic_test.py` checks this logic in a browser and opens every office page, report, voucher form and master-data form.
+
 ## Version 2.24 - 19 Dec 2026
 - Overview: the cut-out around the Quick actions / Needs attention tabs is redrawn as one smooth outline. Before, it was made of separate pieces laid over the dark panel, which left small steps and faint edges where they met, most visible when zoomed in. Now the notch is cut out of the panel itself, so the page shows through and there is nothing to line up. The cut follows the tabs when their width changes.
 
