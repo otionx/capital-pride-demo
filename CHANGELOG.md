@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.23 - 19 Dec 2026
+- Overview: the thin lines around the Quick actions / Needs attention tabs are gone. They showed at the top and at both sides of the tab cut-out when the browser or Windows display was zoomed (for example 110%, 125% or 150%); the joins now overlap so nothing shows at any zoom.
+
 ## Version 2.22 - 19 Dec 2026
 - 360° studio, preview and live view: pinch with two fingers to zoom in and out on a phone, tablet or touch screen. While two fingers are down nothing is dragged, placed or selected. A trackpad pinch and the mouse wheel zoom as before, and the + and − buttons stay.
 

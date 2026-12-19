@@ -616,6 +616,8 @@ dialog.mdl.book,dialog.mdl.comm{width:min(720px,calc(100vw - 32px))}.prow .av{wi
 .stage.s3d{height:clamp(400px,calc(100vh - 318px),800px)}.tstudio.pv .stage.s3d{height:clamp(400px,calc(100vh - 318px),820px)}
 .tpad{grid-template-columns:auto minmax(0,1fr)}.tz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tz .btn{min-width:0;padding-left:6px;padding-right:6px}
 .page:has(.tstudio) .lead:empty{display:none}.page:has(.tstudio){max-width:none;gap:14px}.tpbody .f{text-align:left}.tpbody .f.tr{align-items:stretch}
+/* notch tabs: overlap the joins by a pixel and start just above the panel, so no hairline shows at any screen zoom */
+.fxt{top:-2px;padding-top:2px}.fxt::before,.fxt::after{top:0;height:24px;width:23px}.fxt::before{left:-22px;background:radial-gradient(circle at 0 100%,transparent 21.5px,var(--bg) 22px)}.fxt::after{right:-22px;background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px)}
 </style>
 </head>
 <body>
@@ -633,7 +635,7 @@ dialog.mdl.book,dialog.mdl.comm{width:min(720px,calc(100vw - 32px))}.prow .av{wi
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.22';
+const APP_VERSION='2.23';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
