@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.24 - 19 Dec 2026
+- Overview: the cut-out around the Quick actions / Needs attention tabs is redrawn as one smooth outline. Before, it was made of separate pieces laid over the dark panel, which left small steps and faint edges where they met, most visible when zoomed in. Now the notch is cut out of the panel itself, so the page shows through and there is nothing to line up. The cut follows the tabs when their width changes.
+
 ## Version 2.23 - 19 Dec 2026
 - Overview: the thin lines around the Quick actions / Needs attention tabs are gone. They showed at the top and at both sides of the tab cut-out when the browser or Windows display was zoomed (for example 110%, 125% or 150%); the joins now overlap so nothing shows at any zoom.
 

@@ -616,8 +616,10 @@ dialog.mdl.book,dialog.mdl.comm{width:min(720px,calc(100vw - 32px))}.prow .av{wi
 .stage.s3d{height:clamp(400px,calc(100vh - 318px),800px)}.tstudio.pv .stage.s3d{height:clamp(400px,calc(100vh - 318px),820px)}
 .tpad{grid-template-columns:auto minmax(0,1fr)}.tz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tz .btn{min-width:0;padding-left:6px;padding-right:6px}
 .page:has(.tstudio) .lead:empty{display:none}.page:has(.tstudio){max-width:none;gap:14px}.tpbody .f{text-align:left}.tpbody .f.tr{align-items:stretch}
-/* notch tabs: overlap the joins by a pixel and start just above the panel, so no hairline shows at any screen zoom */
-.fxt{top:-2px;padding-top:2px}.fxt::before,.fxt::after{top:0;height:24px;width:23px}.fxt::before{left:-22px;background:radial-gradient(circle at 0 100%,transparent 21.5px,var(--bg) 22px)}.fxt::after{right:-22px;background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px)}
+/* notch tabs: the panel's colour is drawn on a layer behind the content, and the notch is cut out of that layer as one smooth outline (set by fxNotch). The page shows through the cut, so nothing is laid over the panel: no joins, no colour to match, no hairline at any screen zoom */
+.fx{--fxbg:var(--navy);background:transparent!important;isolation:isolate}.fx.one{--fxbg:#041c36}
+.fx::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fxbg);clip-path:var(--cut,none)}
+.fx.cut .fxt{background:transparent}.fx.cut .fxt::before,.fx.cut .fxt::after{content:none}
 </style>
 </head>
 <body>
@@ -635,7 +637,7 @@ dialog.mdl.book,dialog.mdl.comm{width:min(720px,calc(100vw - 32px))}.prow .av{wi
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.23';
+const APP_VERSION='2.24';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -1072,6 +1074,12 @@ function homeMenu(btn,ev){ddOpen(btn,[['New booking','user',()=>{newBk();go('boo
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#navdd'))ddClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});addEventListener('resize',ddClose);
 const GI={Home:'home',Projects:'grid',Sales:'cal',Team:'team',Accounts:'rupee',WhatsApp:'chat',Rules:'list'};
 function go(v){S.view=v;render();$('#main').scrollTop=0}
+function fxNotch(){const t=document.querySelector('.fxt');if(!t)return;const f=t.closest('.fx');if(!f)return;const fr=f.getBoundingClientRect(),tr=t.getBoundingClientRect(),W=fr.width,H=fr.height;if(!W||!H)return;const n=v=>+v.toFixed(2),r=Math.min(parseFloat(getComputedStyle(f).borderTopLeftRadius)||0,W/2,H/2),q=Math.min(22,tr.height/2),L=tr.left-fr.left,R=L+tr.width,B=tr.height;
+ /* one outline: the panel with rounded corners, and a notch whose top flares outward and whose bottom corners are rounded */
+ const d=L-q>r&&R+q<W-r?`M${n(r)} 0H${n(L-q)}A${q} ${q} 0 0 1 ${n(L)} ${n(q)}V${n(B-q)}A${q} ${q} 0 0 0 ${n(L+q)} ${n(B)}H${n(R-q)}A${q} ${q} 0 0 0 ${n(R)} ${n(B-q)}V${n(q)}A${q} ${q} 0 0 1 ${n(R+q)} 0H${n(W-r)}A${n(r)} ${n(r)} 0 0 1 ${n(W)} ${n(r)}V${n(H-r)}A${n(r)} ${n(r)} 0 0 1 ${n(W-r)} ${n(H)}H${n(r)}A${n(r)} ${n(r)} 0 0 1 0 ${n(H-r)}V${n(r)}A${n(r)} ${n(r)} 0 0 1 ${n(r)} 0Z`:'';
+ const v=d?`path("${d}")`:'none';if(f.dataset.cut!==v){f.dataset.cut=v;f.style.setProperty('--cut',v);f.classList.toggle('cut',!!d)}
+ if(window.ResizeObserver&&fxNotch.el!==f){fxNotch.el=f;if(fxNotch.ro)fxNotch.ro.disconnect();fxNotch.ro=new ResizeObserver(fxNotch);fxNotch.ro.observe(f);fxNotch.ro.observe(t)}}
+addEventListener('resize',fxNotch);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fxNotch);
 function set(path,val,full){const k=path.split('.');let o=S;while(k.length>1)o=o[k.shift()];o[k[0]]=val;if(full)render()}
 
 /* ---------- derived ---------- */
@@ -2280,7 +2288,7 @@ function render(){saveSoon();sweep();{const cb=S.role==='cust'&&(bookings.find(x
  nav.hidden=false;const gs=navGroups(),cg=gs.find(g=>g.pages.some(p=>p[0]===S.view))||gs[0],tabs=cg.pages.filter(p=>p[0]!=='plist'&&p[0]!=='pnew');
  $('#gear').classList.toggle('on',cg.name==='Settings');$('#upd').classList.toggle('on',cg.name==='Updates');nav.innerHTML=gs.filter(g=>g.name!=='Settings'&&g.name!=='Updates').map(g=>`<button class="ng" aria-current="${g===cg}" ${g.pages.length>1?'aria-haspopup="menu" aria-expanded="false"':''} onclick="navClick(this,'${g.name}',event)" onmouseenter="navHover(this,'${g.name}')" onmouseleave="ddLater()" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();navMenu(this,'${g.name}',event)}">${g.name}${g.pages.length>1?'<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>':''}</button>`).join('');ddClose();
  $('#mnav').hidden=false;$('#mnav').innerHTML=gs.filter(g=>g.name!=='Settings'&&g.name!=='Updates').map(g=>`<button aria-current="${g===cg}" onclick="goNav('${g.pages[0][0]}')">${ic(GI[g.name])}${g.name}</button>`).join('');
- $('#main').innerHTML=`<div class="page">${tabs.length>1&&S.view!=='plist'&&S.view!=='pnew'?`<div class="subtabs">${tabs.map(p=>`<button ${S.view===p[0]?'aria-current="page"':''} onclick="goNav('${p[0]}')">${ic(p[2])}${p[1]}</button>`).join('')}</div>`:''}${V[S.view]()}</div><p class="foot">Version ${APP_VERSION} · Prototype · all names and figures are sample data.</p>`;if(S.view==='v360')bind360();if(S.view==='layout'){if(L.sel&&!U(S.pid,L.sel))L.sel=null;lDraw();{const m=$('#lmap'),x=L.sx||0,y=L.sy||0;lPan(m);m.scrollLeft=x;m.scrollTop=y}$('#ldet').innerHTML=lDetail();if(L.act==='block')lEnd()}if(S.view==='wa')$('#wprev').textContent=fillT()}
+ $('#main').innerHTML=`<div class="page">${tabs.length>1&&S.view!=='plist'&&S.view!=='pnew'?`<div class="subtabs">${tabs.map(p=>`<button ${S.view===p[0]?'aria-current="page"':''} onclick="goNav('${p[0]}')">${ic(p[2])}${p[1]}</button>`).join('')}</div>`:''}${V[S.view]()}</div><p class="foot">Version ${APP_VERSION} · Prototype · all names and figures are sample data.</p>`;fxNotch();if(S.view==='v360')bind360();if(S.view==='layout'){if(L.sel&&!U(S.pid,L.sel))L.sel=null;lDraw();{const m=$('#lmap'),x=L.sx||0,y=L.sy||0;lPan(m);m.scrollLeft=x;m.scrollTop=y}$('#ldet').innerHTML=lDetail();if(L.act==='block')lEnd()}if(S.view==='wa')$('#wprev').textContent=fillT()}
 /* ---------- keep data in this browser ---------- */
 const SKEY='capital-pride-demo-data-v1',DATA_SV=2;let SOFF=false,STMR=null,SAVED=null;
 function snap(){return JSON.stringify({v:APP_VERSION,sv:DATA_SV,at:Date.now(),projects,associates,cut,bookings,payouts,pdc,leads,docs,triggers,waLog,audit,vch,notices,staff,PEOPLE,apps,bonanzas,social,tour:{v:2,scenes:tDraft().scenes,set:tDraft().set,guide:tDraft().guide,pub:T.pub,id:hsId},jn:{step:J.step,role:J.role,intro:J.intro,g:J.g,done:J.done,seq:jgSeq},seq:{bkSeq,rcptNo,vSeq,aSeq,leadSeq,ntSeq,appSeq,bzSeq,socSeq},nc:S.nAssoc.cut},function(k,v){const o=this[k];if(o instanceof Date)return{$d:o.getTime()};if(k==='real'||k==='tok')return undefined;if(typeof v==='string'&&v.startsWith('blob:'))return undefined;return v})}
