@@ -425,6 +425,16 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .fxq button>svg{width:16px;height:16px;opacity:.45}.fxq button:hover>svg{opacity:1}
 @media (max-width:1200px){.fxq{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fxq{grid-template-columns:1fr}.fxq button{min-height:64px}}
+/* quick-action tiles: a deeper panel, clearly raised tiles, one colour per icon and the live figure large on the right */
+.fx.one{background:#041c36}
+.fxq{gap:14px}
+.fxq button{background:linear-gradient(180deg,#15467a,#0f3862);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px 22px 16px 18px;gap:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 26px -18px rgba(0,0,0,.9)}
+.fxq button:hover,.fxq button:focus-visible{background:linear-gradient(180deg,#1b5594,#134577);border-color:rgba(255,255,255,.3)}
+.fxq .qi,.fxq button:hover .qi{width:46px;height:46px;border-radius:50%;color:#06223f}.fxq .qi svg{width:21px;height:21px;stroke-width:2}
+.fxq b{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.fxq small{color:rgba(255,255,255,.7);font-size:12.5px;margin-top:3px}
+.fxq .qv{font-size:clamp(22px,3.4vh,30px);font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+.fxq .qa{display:block;line-height:0}.fxq .qa{flex:none;color:#fff}.fxq .qa svg{width:20px;height:20px;display:block;margin:0;opacity:.75}.fxq button:hover .qa svg{opacity:1}
 </style>
 </head>
 <body>
@@ -441,7 +451,7 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.12';
+const APP_VERSION='2.13';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -888,14 +898,16 @@ V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due))
  /* Lower panel: the work area. First the things done many times a day, one click each, with a live figure on each tile.
     The list of what needs attention is the second tab (it is also behind the bell). */
  const f=S.dfu||(S.dfu={tab:'act',sel:null,more:''});if(f.tab!=='att')f.tab='act';const it=rmItems(),list=it,cur=list.find(x=>x.key===f.sel)||list[0],nPay=it.filter(x=>x.tab==='pay').length,nJoin=apps.filter(x=>x.status==='Submitted').length,nBlk=n('Blocked');
- const QA=[['user','New booking',ok+' plots can be booked',"newBk();go('booking')"],['in','Client receipt',nPay?nPay+(nPay===1?' payment is':' payments are')+' due now':'Record a payment received',"S.vch.credits=0;S.vf={};go('credits')"],['map','Block a plot',nBlk+(nBlk===1?' plot is':' plots are')+' blocked now',"go('layout')"],['grid','Plot availability',projects.length+' projects, live status',"go('plist')"],
-  ['team','Add associate',nJoin?nJoin+' joining '+(nJoin===1?'request':'requests')+' waiting':'Create a new associate ID',"S.master='Associate';S.step=0;go('master')"],['out','Associate voucher',owe>=1?inr(owe)+' commission to pay':'Pay commission or incentives',"S.vch.debits=0;S.vf={};go('debits')"],['rep','Statements and reports','Customer and payout reports',"go('reports')"],['bell','Send an update','To the team or customers',"go('notify')"]];
+ const lakh=v=>'₹'+(v>=1e7?(v/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr':v>=1e5?(v/1e5).toFixed(1).replace(/\.0$/,'')+' L':Math.round(v).toLocaleString('en-IN'));
+ /* icon, title, what the figure means, the figure itself (shown large on the right), where it goes, icon colour */
+ const QA=[['user','New booking','plots can be booked',ok,"newBk();go('booking')",'#f6923a'],['in','Client receipt',nPay===1?'payment due now':'payments due now',nPay,"S.vch.credits=0;S.vf={};go('credits')",'#4fd39a'],['map','Block a plot',nBlk===1?'plot blocked now':'plots blocked now',nBlk,"go('layout')",'#b79cf8'],['grid','Plot availability','projects, live status',projects.length,"go('plist')",'#62c8dc'],
+  ['team','Add associate',nJoin===1?'joining request waiting':'joining requests waiting',nJoin,"S.master='Associate';S.step=0;go('master')",'#f7c14e'],['out','Associate voucher','commission due',owe>=1?lakh(owe):'',"S.vch.debits=0;S.vf={};go('debits')",'#f58ba0'],['rep','Statements and reports','customer and payout','',"go('reports')",'#b6c468'],['bell','Send an update','to the team or customers','',"go('notify')",'#6aa9f7']];
  const KIND={pay:'Payment',chq:'Cheque',blk:'Plot block',fu:'Follow-up',join:'Joining request',reg:'Registration',bd:'Birthday'};
  const det=cur?(()=>{const b=(cur.tab==='pay'||cur.tab==='reg')&&bookings.find(x=>x.id===cur.key.split('-')[1]),paid=b?paidOf(b):0,r=b&&cur.tab==='pay'&&sched(b)[+cur.key.split('-')[2]];
   return `<div class="fxd"><div class="dh2"><div><small>${KIND[cur.tab]||'Reminder'}</small><b>${cur.title}</b><small>${cur.sub}</small></div><span class="st ${cur.tone}">${cur.chip}</span></div>
   ${b?`<div class="dt"><div><small>${r?esc(r.label)+' due':'Total'}</small><b>${inr(r?r.due:b.total)}</b></div><div><small>Paid so far</small><b>${inr(paid)}</b></div><div><small>Balance due</small><b>${inr(b.total-paid)}</b></div></div>`:''}
   <div class="df">${cur.acts.map(([l,js,p,link])=>link?`<a class="ab" href="${js}">${l}</a>`:`<button class="ab ${p?'w':''}" onclick="${js}">${l}</button>`).join('')}${b?`<button class="ab" onclick="S.rep=0;S.repSel.b='${b.id}';go('reports')">Statement</button>`:''}${cur.acts.length||b?'':'<small>Nothing to do here. It is for your information.</small>'}</div></div>`})():'';
- const body=f.tab==='act'?`<div class="fxq">${QA.map(q=>`<button onclick="${q[3]}"><span class="qi">${ic(q[0])}</span><span><b>${q[1]}</b><small>${q[2]}</small></span>${arrow}</button>`).join('')}</div>`
+ const body=f.tab==='act'?`<div class="fxq">${QA.map(q=>`<button onclick="${q[4]}" aria-label="${q[1]}${q[3]!==''?': '+q[3]+' '+q[2]:''}"><span class="qi" style="background:${q[5]}">${ic(q[0])}</span><span style="min-width:0"><b>${q[1]}</b><small>${q[2]}</small></span>${q[3]!==''?`<span class="qv">${q[3]}</span>`:`<span class="qa">${arrow}</span>`}</button>`).join('')}</div>`
   :list.length?`<div class="fxl">${list.map(x=>`<button class="fxr" aria-pressed="${x===cur}" onclick="S.dfu.sel='${x.key}';render()"><span class="fi ${x.tone}">${ic(x.icon)}</span><span style="min-width:0"><b>${x.who||x.title}</b><small>${x.what||x.sub}</small></span>${x.amt?`<span class="am">${x.amt}</span>`:''}</button>`).join('')}</div>${det}`:`<div class="none">Nothing needs attention right now.</div>`;
  const panel=`<section class="fx ${f.tab==='act'?'one':''}" aria-label="${f.tab==='act'?'Quick actions':'Needs attention'}"><div class="fxt" role="group" aria-label="Show">${[['act','Quick actions',''],['att','Needs attention',it.length]].map(t=>`<button aria-pressed="${f.tab===t[0]}" onclick="S.dfu.tab='${t[0]}';render()">${t[1]}${t[2]!==''?' <b>'+t[2]+'</b>':''}</button>`).join('')}</div>
   <div class="fxh"><h2>${f.tab==='act'?'Quick actions':'Needs attention'}</h2>${f.tab==='att'?`<button class="va" aria-label="Open all reminders" title="All reminders" onclick="go('remind')">${arrow}</button>`:''}</div>

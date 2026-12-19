@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.13 - 19 Dec 2026
+- Overview, Quick actions: clearer tiles. Each action has its own round coloured icon, the live figure (plots that can be booked, payments due, plots blocked, projects, joining requests, commission to pay) is shown large on the right, titles are in small spaced capitals, and the tiles are a lighter blue on a deeper navy panel so they stand out. Same eight actions in the same order; the icons themselves are unchanged.
+
 ## Version 2.12 - 19 Dec 2026
 - Overview, Quick actions: the tiles are back to the dark navy style of Version 2.10. The orange tiles from Version 2.11 are removed.
 
