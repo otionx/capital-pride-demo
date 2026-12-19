@@ -3,6 +3,18 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.21 - 19 Dec 2026
+360° studio reorganised, with more animation, a guided tour and a published live view.
+- Layout: scenes with thumbnails across the top; a tool rail on the left in three groups (Mark, Text and media, Guide); the view in the middle; and a tabbed panel on the right. The whole studio fits one screen and uses the full width.
+- The panel is in tabs, so nothing is one long list. With nothing selected: Layers, Scene, Tour, Guide. With an item selected: Content, Style, Position, Animate.
+- A bar on the view for the selected item: move to the middle of the view, lay flat or face the viewer, duplicate, hide, lock, bring to front, send to back, delete.
+- Position: arrow pad with a centre button, step size, and one-press 3D placement (face the viewer, on the ground, upright), then the fine X, Y, Z and depth sliders.
+- Animation, now a tab of its own with live preview tiles: looping effects (pulse, heartbeat, bounce, float, swing, blink, glow, spin, and flow for road arrows) with three speeds; an opening animation when the scene opens (fade in, zoom in, drop in, rise up; boundaries can draw themselves on) with a wait time so items appear one after another; "Play the opening again"; and "Use for every item of this kind".
+- Camera animation: a fly-in when the walk-through opens, a smooth zoom when changing scene, and a guided tour. In the Guide tab, turn the view and add it as a stop with a caption and a stay time; in the preview, Play moves the camera from stop to stop across scenes. Touching the view stops it.
+- Visitor view: find a plot (the camera flies to it and opens its card), status chips that show only Available, Blocked, Booked or Sold plots, a compass needle, full screen and a help card.
+- Publish: keeps a copy of the walk-through and opens the live view full screen, with the logo and no editing tools. Later edits are marked "Unpublished changes" and the live view keeps showing the published copy until Publish is pressed again. "Open live view" and "Copy link" reopen it; the link ends in `#tour`.
+- In this prototype the published copy is kept in this browser, so the link opens the live view on this device only. A link that works for customers on any device needs the live server.
+
 ## Version 2.20 - 19 Dec 2026
 360° studio rebuilt on a true spherical viewer (Projects, then 360° view). The viewer, the item kinds and the 3D placement are ported from the tour studio in the Capital Pride website backup (React Three Fiber) to plain three.js, so they run inside this single-page app with no build step.
 - Real 360° view: a 2:1 panorama is wrapped on a sphere. Drag to look around in every direction, scroll to zoom, arrow keys to turn.

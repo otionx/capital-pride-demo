@@ -43,4 +43,4 @@ Chrome or Chromium must be installed (`CHROME=/path/to/chrome` to choose one). D
 
 ## 360° studio
 
-`python3 tests/tour_test.py` opens the 360° studio in headless Chrome and checks the spherical viewer: the photo loads, dragging and scrolling move the view, items of each kind can be placed, moved, rotated on X, Y and Z, styled, animated, locked, hidden, undone and saved, a boundary can be drawn and reshaped, and the visitor preview works. It needs WebGL, which headless Chrome provides in software.
+`python3 tests/tour_test.py` opens the 360° studio in headless Chrome and checks the spherical viewer: the photo loads, dragging and scrolling move the view, items of each kind can be placed, moved, rotated on X, Y and Z, styled, animated, locked, hidden, undone and saved, a boundary can be drawn and reshaped, and the visitor preview works. It also covers the animation tiles and opening animations, the guided tour, the plot finder and status filter, and publishing with the full-window live view and its link. It needs WebGL, which headless Chrome provides in software.
