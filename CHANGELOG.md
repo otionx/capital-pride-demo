@@ -3,6 +3,19 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.20 - 19 Dec 2026
+360° studio rebuilt on a true spherical viewer (Projects, then 360° view). The viewer, the item kinds and the 3D placement are ported from the tour studio in the Capital Pride website backup (React Three Fiber) to plain three.js, so they run inside this single-page app with no build step.
+- Real 360° view: a 2:1 panorama is wrapped on a sphere. Drag to look around in every direction, scroll to zoom, arrow keys to turn.
+- Ten item kinds, as in the website studio: boundary (area outline), plot tag, 3D text, logo / image, road arrow (straight, left, right, U-turn), location pin, amenity icon, info card, scene jump and measure line. Pick one, then click in the view to place it.
+- 3D placement for every item: turn and tilt, size, "lay flat in 3D space" with X, Y and Z axis rotation and depth, plus "Lay on the ground" and "Stand upright".
+- Text style: font (eight fonts), size, weight, letter spacing, text, background and accent colours, background opacity, uppercase and shadow.
+- Walk-through settings: slow auto-rotate for visitors, compass, and colour grading (brightness, contrast, saturation, vibrance, warmth, tint).
+- Kept from Version 2.19: animations with three speeds, arrow buttons and arrow keys for exact moves, lock, hide from visitors, bring to front and send to back, duplicate, the Layers list, undo and redo, and saving in the browser.
+- Plot tags stay linked to this app's own plots: the tag shows the live status, and the visitor card shows size, facing and price, with Start booking for a plot that can be booked.
+- Preview shows the visitor view: scene navigation, status legend and detail cards.
+- New files: `vendor/three-tour.min.js` (three.js, MIT licence, loaded only when the studio is opened) and `tour/aerial.jpg` (the sample panorama from the website backup). `tests/tour_test.py` checks the studio in a browser.
+- Not carried over from the website studio: sign-in, saving tours on a server, private photo storage and publishing. Those need the live server; here the walk-through is saved in the browser and an uploaded photo is not kept after the page is closed. Call and WhatsApp buttons and outside links on cards are left out because this demo opens no outside links.
+
 ## Version 2.19 - 19 Dec 2026
 360° view studio (Projects, then 360° view). The earlier 360° page could place markers, text, images and arrows; it is now a full management screen.
 - Project boundary: press Boundary, click each corner on the view, then Finish. Corners can be dragged, added or removed (double-click), and the boundary has a name, details, line and fill colours, thickness, fill strength and a dashed option.

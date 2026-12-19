@@ -40,3 +40,7 @@ Chrome or Chromium must be installed (`CHROME=/path/to/chrome` to choose one). D
 - They do not use a real scanned layout from a project.
 - The PDF test uses jsPDF 2.5.1 fetched from npm, the same version the page loads from a CDN, because the test run blocks the CDN.
 - The layout reader's accuracy on other drawings is not measured here. The tests check that an unclear reading is never priced, not that every drawing is read fully.
+
+## 360° studio
+
+`python3 tests/tour_test.py` opens the 360° studio in headless Chrome and checks the spherical viewer: the photo loads, dragging and scrolling move the view, items of each kind can be placed, moved, rotated on X, Y and Z, styled, animated, locked, hidden, undone and saved, a boundary can be drawn and reshaped, and the visitor preview works. It needs WebGL, which headless Chrome provides in software.
