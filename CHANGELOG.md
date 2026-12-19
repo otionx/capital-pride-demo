@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.17 - 19 Dec 2026
+- Recent activity pop-up redesigned. Each row shows the customer's name, the plot and project, a coloured label for what happened (Blocked, Booked, Sold, Cancelled, Released, Edited) and who did it. Rows are grouped under Today and Earlier, and the list shows the latest six changes. The "held until" time is in the Blocked plots pop-up.
+- Pop-ups no longer show an old-style scroll bar on short screens.
+
 ## Version 2.16 - 19 Dec 2026
 - Announcements and Social media moved out of the Home drop-down to a megaphone button in the top bar, beside settings and the bell, so they are one click away from every office page. The button is highlighted while you are on either page.
 - Home is now a plain button that goes straight to the Overview, with no drop-down.

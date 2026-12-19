@@ -436,7 +436,7 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .fxq .qv{font-size:clamp(22px,3.4vh,30px);font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
 .fxq .qa{display:block;line-height:0}.fxq .qa{flex:none;color:#fff}.fxq .qa svg{width:20px;height:20px;display:block;margin:0;opacity:.75}.fxq button:hover .qa svg{opacity:1}
 /* pop-up for Collections and Activity */
-dialog.mdl{outline:0;border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 32px));max-height:min(86vh,720px);border-radius:28px;background:var(--panel);color:var(--ink);box-shadow:0 40px 90px -30px rgba(3,20,40,.65),0 0 0 1px var(--line);overflow:hidden}
+dialog.mdl{outline:0;border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 32px));max-height:min(92vh,720px);border-radius:28px;background:var(--panel);color:var(--ink);box-shadow:0 40px 90px -30px rgba(3,20,40,.65),0 0 0 1px var(--line);overflow:hidden}
 dialog.mdl.act{width:min(600px,calc(100vw - 32px))}
 dialog.mdl[open]{display:flex;flex-direction:column;animation:popin .22s cubic-bezier(.2,.8,.2,1)}
 dialog.mdl::backdrop{background:rgba(4,28,54,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:popbg .2s ease}
@@ -473,6 +473,17 @@ dialog.mdl.plots{width:min(680px,calc(100vw - 32px))}
 @media (min-width:981px) and (max-width:1240px){#nav .ng{padding-left:11px;padding-right:11px}#nav .ng svg{display:none}.top .tr{gap:6px}.top .more{gap:6px}}
 @media (min-width:981px) and (max-width:1060px){.logo img{height:36px}#nav .ng{padding-left:9px;padding-right:9px;font-size:13.5px}}
 #upd svg{width:22px;height:22px;stroke-width:1.8}#upd{color:var(--brand)}
+.pgl{margin:14px 0 8px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.pgl:first-child{margin-top:2px}
+.pal{list-style:none;margin:0;padding:0;border-radius:18px;background:var(--soft);overflow:hidden}
+.pal li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 16px}.pal li+li{border-top:1px solid var(--panel)}
+.pal b{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pal small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal .pr{text-align:right}
+.pk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel)}.pk svg{width:18px;height:18px;stroke-width:1.9}
+.ptag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel)}
+.pk.hold,.ptag.hold{color:#7a4fd0}.pk.ok,.ptag.ok{color:#0b7a45}.pk.bad,.ptag.bad{color:#c0392b}.pk.info,.ptag.info{color:var(--brand)}.pk.mute,.ptag.mute{color:var(--muted)}
+@media (prefers-color-scheme:dark){.pk.hold,.ptag.hold{color:#b79cf8}.pk.ok,.ptag.ok{color:#4fd39a}.pk.bad,.ptag.bad{color:#f58ba0}}
+:root[data-theme="dark"] .pk.hold,:root[data-theme="dark"] .ptag.hold{color:#b79cf8}:root[data-theme="dark"] .pk.ok,:root[data-theme="dark"] .ptag.ok{color:#4fd39a}:root[data-theme="dark"] .pk.bad,:root[data-theme="dark"] .ptag.bad{color:#f58ba0}
+.mdl .pb{scrollbar-width:none}.mdl .pb::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -490,7 +501,7 @@ dialog.mdl.plots{width:min(680px,calc(100vw - 32px))}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.16';
+const APP_VERSION='2.17';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -902,8 +913,18 @@ function popBody(k,st){
  if(k==='chart'){const booked=sum(bookings.map(due)),col=sum(bookings.map(paidOf)),pays=bookings.flatMap(b=>b.payments),mon=sum(pays.filter(x=>x.date.getFullYear()===TODAY.getFullYear()&&x.date.getMonth()===TODAY.getMonth()).map(x=>x.amount)),pct=booked?Math.round(col/booked*100):0;
   return {t:'Collections',s:'Money received from clients, month by month',b:`<div class="pstat"><div><small>Collected so far</small><b>${inr(col)}</b><i>${pct}% of bookings</i></div><div><small>This month, ${MON[TODAY.getMonth()]}</small><b>${inr(mon)}</b><i>${mon?'received':'nothing received yet'}</i></div><div><small>Still to collect</small><b>${inr(Math.max(0,booked-col))}</b><i>from ${bookings.length} booking${bookings.length===1?'':'s'}</i></div></div>${collChart()||'<p class="lead">No receipts yet.</p>'}`,
    f:`<button class="btn" onclick="popClose();S.rep=4;go('reports')">View as table</button><button class="btn p" onclick="popClose();S.vch.credits=0;S.vf={};go('credits')">Record a receipt</button>`}}
- const ev=[...audit].sort((x,y)=>y.when-x.when).slice(0,8);
- return {t:'Recent activity',s:'The latest changes made in the office',b:ev.length?`<ol class="ptl">${ev.map(e=>`<li><span class="pd"></span><div><b>${esc(e.text)}</b><small>${esc(P(e.pid).name)} · plot ${e.no} · by ${esc(e.by)}</small></div><time>${fd(e.when)}</time></li>`).join('')}</ol>`:'<p class="lead">Nothing has been recorded yet.</p>',f:`<button class="btn p" onclick="popClose()">Done</button>`}}
+ const ev=[...audit].sort((x,y)=>y.when-x.when).slice(0,6);
+ /* each entry is read as: what happened (a coloured label), who or what it is about, and where */
+ const kind=t=>{let m;if(m=t.match(/^Blocked(?: for (.+?))? until /))return ['Blocked','hold','<path d="M6 11h12v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/>',m[1]||'Plot held'];
+  if(m=t.match(/^Booked for (.+)$/))return ['Booked','ok','<path d="M5 12.5l4.5 4.5L19 7.5"/>',m[1]];
+  if(m=t.match(/^Marked as sold\. Fully paid by (.+)$/))return ['Sold','ok','<path d="M5 12.5l4.5 4.5L19 7.5"/>',m[1]];
+  if(m=t.match(/^Booking of (.+) cancelled/))return ['Cancelled','bad','<path d="M6 6l12 12M18 6 6 18"/>',m[1]];
+  if(/^Block (expired|released)/.test(t))return ['Released','mute','<path d="M6 11h12v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 6.6-1.6"/>','Plot available again'];
+  return ['Edited','info','<path d="M5 19h3.5L19 8.5 15.5 5 5 15.5z"/>',t]};
+ const day=d=>d.getFullYear()===TODAY.getFullYear()&&d.getMonth()===TODAY.getMonth()&&d.getDate()===TODAY.getDate();
+ const row=e=>{const k=kind(e.text);return `<li><span class="pk ${k[1]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${k[2]}</svg></span><div><b>${esc(k[3])}</b><small>Plot ${e.no} · ${esc(P(e.pid).name)}</small></div><div class="pr"><span class="ptag ${k[1]}">${k[0]}</span><small>${esc(e.by)}${day(e.when)?'':' · '+e.when.getDate()+' '+MON[e.when.getMonth()]+(e.when.getFullYear()!==TODAY.getFullYear()?' '+e.when.getFullYear():'')}</small></div></li>`};
+ const now=ev.filter(e=>day(e.when)),old=ev.filter(e=>!day(e.when));
+ return {t:'Recent activity',s:ev.length?'The last '+ev.length+' change'+(ev.length===1?'':'s')+' to plots and bookings':'Changes to plots and bookings show here',b:ev.length?(now.length?`<h3 class="pgl">Today</h3><ol class="pal">${now.map(row).join('')}</ol>`:'')+(old.length?`<h3 class="pgl">${now.length?'Earlier':'Latest'}</h3><ol class="pal">${old.map(row).join('')}</ol>`:''):'<p class="lead">Nothing has been recorded yet.</p>',f:`<button class="btn p" onclick="popClose()">Done</button>`}}
 function popOpen(k,btn,st){const d=$('#pop'),x=popBody(k,st);if(btn||!d.open)POP.from=btn||null;d.className='mdl '+k;d.innerHTML=`<div class="ph"><div><h2 id="popt">${x.t}</h2><p>${x.s}</p></div><button class="px" aria-label="Close" onclick="popClose()"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pb">${x.b}</div><div class="pf">${x.f}</div>`;if(!d.open)d.showModal();d.focus()}
 function popClose(){const d=$('#pop');if(d&&d.open)d.close()}
 function homeMenu(btn,ev){ddOpen(btn,[['New booking','user',()=>{newBk();go('booking')}],['Client receipt','in',()=>{S.vch.credits=0;S.vf={};go('credits')}],['Block a plot','map',()=>go('layout')],null,['Add associate','team',()=>{S.master='Associate';S.step=0;go('master')}],['Associate voucher','out',()=>{S.vch.debits=0;S.vf={};go('debits')}],['Traveller voucher','globe',()=>{S.vch.debits=1;S.vf={};go('debits')}],null,['Send an update','bell',()=>go('notify')]],ev)}
