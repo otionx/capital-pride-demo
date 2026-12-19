@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.18 - 19 Dec 2026
+- Overview: the four top cards can be clicked. Bookings opens a pop-up with the total value, this month's bookings, the amount received and every booking with its share received. Collected opens the Collections pop-up. Plots available opens the available plots. Commission to pay opens a pop-up with the amount to pay, earned and already paid, and each associate's amount, with a Pay out button.
+- The Blocked, Available and Booked tiles and the Pay out button inside the cards keep their own actions.
+
 ## Version 2.17 - 19 Dec 2026
 - Recent activity pop-up redesigned. Each row shows the customer's name, the plot and project, a coloured label for what happened (Blocked, Booked, Sold, Cancelled, Released, Edited) and who did it. Rows are grouped under Today and Earlier, and the list shows the latest six changes. The "held until" time is in the Blocked plots pop-up.
 - Pop-ups no longer show an old-style scroll bar on short screens.
