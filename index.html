@@ -467,13 +467,18 @@ dialog.mdl.plots{width:min(680px,calc(100vw - 32px))}
 .prow .pno{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
 .prow b{display:block;font-weight:500;font-size:14.5px}.prow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.prow .pend{text-align:right;white-space:nowrap}.prow .pend b{font-weight:600}
 .pbar{display:block;height:5px;border-radius:9px;background:var(--soft);margin-top:8px;overflow:hidden;max-width:260px}.pbar i{display:block;height:100%;border-radius:9px;background:var(--go)}
+/* top bar: Collections and Activity stay on every page; on narrower windows they shrink to round icon buttons so nothing is pushed off the edge */
+.more button svg{display:none}
+@media (min-width:981px) and (max-width:1340px){.top .more button{width:42px;padding:0;display:grid;place-items:center}.top .more button span{display:none}.top .more button svg{display:block;width:18px;height:18px}}
+@media (min-width:981px) and (max-width:1240px){#nav .ng{padding-left:11px;padding-right:11px}#nav .ng svg{display:none}.top .tr{gap:6px}.top .more{gap:6px}}
+@media (min-width:981px) and (max-width:1060px){.logo img{height:36px}#nav .ng{padding-left:9px;padding-right:9px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="logo"><img class="lg-l" src="logo.png" alt="Capital Pride Infra Projects" draggable="false"><img class="lg-d" src="logo-dark.png" alt="Capital Pride Infra Projects" draggable="false"></div>
   <nav id="nav" aria-label="Main menu"></nav>
-  <div class="tr"><span id="topx" class="more" role="group" aria-label="Show in place of the list"></span><label class="rolesel" hidden><span>Viewing</span><select id="role" onchange="setRole(this.value)"><option value="admin">Office web app</option><option value="assoc">Associate mobile app</option><option value="cust">Customer mobile app</option><option value="join">Joining form (mobile)</option></select></label><button class="iconbtn" id="gear" aria-label="Settings" title="Settings" aria-haspopup="menu" onclick="navMenu(this,'Settings',event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button class="iconbtn" id="bell" aria-haspopup="dialog" onclick="bellToggle(event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i id="bellc"></i></button><button class="btn p" id="tcreate" aria-haspopup="menu" aria-expanded="false" onclick="homeMenu(this,event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Create</span></button><button class="who" id="whob" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and which app to view" title="Switch between the office, associate and customer apps and the joining form" onclick="roleMenu(this,event)"><span class="av" id="av"></span><span><b id="whon"></b><small id="whor"></small></span></button></div>
+  <div class="tr"><span id="topx" class="more" role="group" aria-label="Collections and activity"></span><label class="rolesel" hidden><span>Viewing</span><select id="role" onchange="setRole(this.value)"><option value="admin">Office web app</option><option value="assoc">Associate mobile app</option><option value="cust">Customer mobile app</option><option value="join">Joining form (mobile)</option></select></label><button class="iconbtn" id="gear" aria-label="Settings" title="Settings" aria-haspopup="menu" onclick="navMenu(this,'Settings',event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button class="iconbtn" id="bell" aria-haspopup="dialog" onclick="bellToggle(event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i id="bellc"></i></button><button class="btn p" id="tcreate" aria-haspopup="menu" aria-expanded="false" onclick="homeMenu(this,event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Create</span></button><button class="who" id="whob" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and which app to view" title="Switch between the office, associate and customer apps and the joining form" onclick="roleMenu(this,event)"><span class="av" id="av"></span><span><b id="whon"></b><small id="whor"></small></span></button></div>
 </header>
 <main id="main"></main>
 <nav id="mnav" aria-label="Main menu" hidden></nav>
@@ -484,7 +489,7 @@ dialog.mdl.plots{width:min(680px,calc(100vw - 32px))}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.14';
+const APP_VERSION='2.15';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -879,7 +884,7 @@ function navHover(btn,name){if(!HOV.matches)return;ddKeep();if(btn.getAttribute(
 function navClick(btn,name,ev){if(!HOV.matches)return navMenu(btn,name,ev);ddKeep();ddClose();goNav(navGroups().find(x=>x.name===name).pages[0][0])}
 /* the profile circle: who you are viewing the demo as */
 function roleMenu(btn,ev){ddOpen(btn,[['Office web app','grid','admin'],['Associate mobile app','team','assoc'],['Customer mobile app','user','cust'],['Joining form (mobile)','doc','join']].map(r=>[r[0],r[1],()=>setRole(r[2]),S.role===r[2]]),ev)}
-const moreBtns=()=>[['chart','Collections','Collections by month'],['act','Activity','Recent activity']].map(m=>`<button aria-haspopup="dialog" title="${m[2]}" onclick="popOpen('${m[0]}',this)">${m[1]}</button>`).join('');
+const moreBtns=()=>[['chart','Collections','Collections by month','<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>'],['act','Activity','Recent activity','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>']].map(m=>`<button aria-haspopup="dialog" aria-label="${m[1]}" title="${m[2]}" onclick="popOpen('${m[0]}',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${m[3]}</svg><span>${m[1]}</span></button>`).join('');
 /* Collections and Activity open in a pop-up over the page, so the Overview underneath stays as it is */
 const POP={from:null};
 function popBody(k,st){
@@ -1868,7 +1873,7 @@ async function saveDoc(){const m=CUR;if(!m)return;try{const blob=m.tables?repPdf
 
 /* ---------- render ---------- */
 function render(){saveSoon();sweep();{const cb=S.role==='cust'&&(bookings.find(x=>x.id===S.cust)||bookings[0]);const nm=S.role==='admin'?'Office Admin':S.role==='assoc'?A(S.me).name:S.role==='join'?'New applicant':cb.name,rl=S.role==='admin'?'Main admin':S.role==='assoc'?A(S.me).role:S.role==='join'?'Joining form':'Customer';
- $('#whon').textContent=nm;$('#whor').textContent=rl;$('#av').textContent=nm.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();bellCount();if(BELL.open)bellDraw()}$('#role').value=S.role;$('#gear').hidden=S.role!=='admin';$('#tcreate').hidden=S.role!=='admin';$('#topx').innerHTML=S.role==='admin'&&S.view==='dash'?moreBtns():'';$('#gear').classList.remove('on');const nav=$('#nav');
+ $('#whon').textContent=nm;$('#whor').textContent=rl;$('#av').textContent=nm.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();bellCount();if(BELL.open)bellDraw()}$('#role').value=S.role;$('#gear').hidden=S.role!=='admin';$('#tcreate').hidden=S.role!=='admin';$('#topx').innerHTML=S.role==='admin'?moreBtns():'';$('#gear').classList.remove('on');const nav=$('#nav');
  if(S.role!=='admin'){nav.hidden=true;$('#mnav').hidden=true;$('#main').innerHTML=(S.role==='join'?joinView():mobileView())+`<p class="foot" style="text-align:center">Version ${APP_VERSION} · Prototype · sample data</p>`;document.querySelectorAll('canvas.rlc[data-m]').forEach(c=>rlPaint(c,P(c.dataset.pid),{sel:S.msel}));mHook();if(S.role==='assoc')setTimeout(leadAlarmCheck,50);return}
  nav.hidden=false;const gs=navGroups(),cg=gs.find(g=>g.pages.some(p=>p[0]===S.view))||gs[0],tabs=cg.pages.filter(p=>p[0]!=='plist'&&p[0]!=='pnew');
  $('#gear').classList.toggle('on',cg.name==='Settings');nav.innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button class="ng" aria-current="${g===cg}" aria-haspopup="menu" aria-expanded="false" onclick="navClick(this,'${g.name}',event)" onmouseenter="navHover(this,'${g.name}')" onmouseleave="ddLater()" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();navMenu(this,'${g.name}',event)}">${g.name}<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`).join('');ddClose();
