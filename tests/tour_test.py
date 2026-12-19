@@ -26,6 +26,15 @@ try:
     # look around by dragging and zoom by wheel
     y0=ev("PVS.ty");pg.mouse.move(cx,cy+150);pg.mouse.down();pg.mouse.move(cx-200,cy+150,steps=5);pg.mouse.up();ck('dragging turns the view',ev("PVS.ty")>y0+5)
     f0=ev("PVS.tf");pg.mouse.move(cx,cy);pg.mouse.wheel(0,-400);ck('scrolling zooms',ev("PVS.tf")<f0)
+    # two-finger pinch zooms, and does not place, drag or select anything
+    PE="(t,id,x,y)=>document.getElementById('stage').querySelector('canvas').dispatchEvent(new PointerEvent(t,{pointerId:id,pointerType:'touch',clientX:x,clientY:y,bubbles:true,isPrimary:id===11}))"
+    cx,cy=top();ev("PVS.tf=PVS.fov=75");n1=ev("tS().hs.length");y1=ev("PVS.ty")
+    ev(f"(()=>{{const f={PE};f('pointerdown',11,{cx-60},{cy});f('pointerdown',12,{cx+60},{cy});f('pointermove',11,{cx-160},{cy});f('pointermove',12,{cx+160},{cy})}})()")
+    ck('spreading two fingers zooms in',ev("PVS.tf")<50,ev("PVS.tf"))
+    ev(f"(()=>{{const f={PE};f('pointermove',11,{cx-30},{cy});f('pointermove',12,{cx+30},{cy})}})()");ck('pinching two fingers zooms out',ev("PVS.tf")>90,ev("PVS.tf"))
+    ev(f"(()=>{{const f={PE};f('pointerup',11,{cx-30},{cy});f('pointermove',12,{cx+200},{cy+40});f('pointerup',12,{cx+200},{cy+40})}})()")
+    ck('a pinch does not turn the view or change any item',ev("PVS.ty")==y1 and ev("tS().hs.length")==n1 and ev("T.sel")==None)
+    y2=ev("PVS.ty");ev(f"(()=>{{const f={PE};f('pointerdown',11,{cx},{cy});f('pointermove',11,{cx-150},{cy});f('pointerup',11,{cx-150},{cy})}})()");ck('one finger still looks around',ev("PVS.ty")>y2+5)
     ev("PVS.ty=PVS.yaw=40;PVS.tp=PVS.pitch=-30;PVS.tf=PVS.fov=75");pg.wait_for_timeout(200)
     # place a 3D text by clicking
     n0=ev("tS().hs.length");pg.click('.trail [data-tool="text"]');ck('placing hint shown',ev("!document.getElementById('tdraw').hidden"));pg.mouse.click(cx,cy);pg.wait_for_timeout(150)

@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.22 - 19 Dec 2026
+- 360° studio, preview and live view: pinch with two fingers to zoom in and out on a phone, tablet or touch screen. While two fingers are down nothing is dragged, placed or selected. A trackpad pinch and the mouse wheel zoom as before, and the + and − buttons stay.
+
 ## Version 2.21 - 19 Dec 2026
 360° studio reorganised, with more animation, a guided tour and a published live view.
 - Layout: scenes with thumbnails across the top; a tool rail on the left in three groups (Mark, Text and media, Guide); the view in the middle; and a tabbed panel on the right. The whole studio fits one screen and uses the full width.
