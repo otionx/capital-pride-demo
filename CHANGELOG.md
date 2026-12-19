@@ -3,6 +3,15 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.19 - 19 Dec 2026
+360° view studio (Projects, then 360° view). The earlier 360° page could place markers, text, images and arrows; it is now a full management screen.
+- Project boundary: press Boundary, click each corner on the view, then Finish. Corners can be dragged, added or removed (double-click), and the boundary has a name, details, line and fill colours, thickness, fill strength and a dashed option.
+- Animations for every item: pulse, bounce, float, blink, glow or spin for markers, text, images and arrows; moving dashes, pulse or blink for boundaries; three speeds. They stop for people who have asked their device for reduced motion.
+- X, Y and Z: arrow buttons move the selected item left, right, up and down with a fine, normal or large step; X and Y can also be typed; Farther and Nearer change the depth (size). The keyboard arrow keys do the same, and items can still be dragged.
+- Also added: rotation, colours and visibility strength for each item; bring to front and send to back; duplicate; lock in place; hide from the preview; a Layers list of everything on the scene; undo and redo; and scene settings (name, 360° photo, sky and ground colours, slow self-rotation with speed, the opening view, delete scene).
+- The walk-through is now saved in the browser with the rest of the demo data. Uploaded photos and pictures are still not kept after the page is closed.
+- The sample Main entrance scene has a boundary and two animated markers to show what is possible.
+
 ## Version 2.18 - 19 Dec 2026
 - Overview: the four top cards can be clicked. Bookings opens a pop-up with the total value, this month's bookings, the amount received and every booking with its share received. Collected opens the Collections pop-up. Plots available opens the available plots. Commission to pay opens a pop-up with the amount to pay, earned and already paid, and each associate's amount, with a Pay out button.
 - The Blocked, Available and Booked tiles and the Pay out button inside the cards keep their own actions.
