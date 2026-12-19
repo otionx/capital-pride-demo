@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.16 - 19 Dec 2026
+- Announcements and Social media moved out of the Home drop-down to a megaphone button in the top bar, beside settings and the bell, so they are one click away from every office page. The button is highlighted while you are on either page.
+- Home is now a plain button that goes straight to the Overview, with no drop-down.
+- Announcements has its own megaphone icon; the bell now means notifications only.
+
 ## Version 2.15 - 19 Dec 2026
 - The Collections and Activity buttons now stay in the top bar on every office page, not only on the Overview. They open the same pop-ups from wherever you are.
 - Top bar on narrower windows (below about 1340 px wide): Collections and Activity shrink to round icon buttons and the menu tightens, so the Create button and the profile circle are no longer pushed off the right edge.
