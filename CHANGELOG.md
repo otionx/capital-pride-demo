@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.14 - 19 Dec 2026
+- Collections and Activity (top right) now open as a pop-up over the Overview instead of replacing the lower panel. Collections shows collected so far, this month and still to collect, the month-by-month chart, and buttons for the table view and for recording a receipt. Activity shows the latest changes as a timeline. Close with the cross, the Esc key or a click outside; on a phone the pop-up slides up from the bottom.
+- Plots available card: the Blocked, Available and Booked tiles can be clicked. Each opens a pop-up: available plot numbers by project (clicking a number starts that plot's booking), who each blocked plot is held for and until when, and the bookings with amount and share received. The three can be switched inside the pop-up.
+- Plots available card: the "Open projects" button is removed. Projects stay reachable from the Projects menu, the Plot availability tile and the Available pop-up.
+
 ## Version 2.13 - 19 Dec 2026
 - Overview, Quick actions: clearer tiles. Each action has its own round coloured icon, the live figure (plots that can be booked, payments due, plots blocked, projects, joining requests, commission to pay) is shown large on the right, titles are in small spaced capitals, and the tiles are a lighter blue on a deeper navy panel so they stand out. Same eight actions in the same order; the icons themselves are unchanged.
 

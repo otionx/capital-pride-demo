@@ -435,6 +435,38 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .fxq small{color:rgba(255,255,255,.7);font-size:12.5px;margin-top:3px}
 .fxq .qv{font-size:clamp(22px,3.4vh,30px);font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
 .fxq .qa{display:block;line-height:0}.fxq .qa{flex:none;color:#fff}.fxq .qa svg{width:20px;height:20px;display:block;margin:0;opacity:.75}.fxq button:hover .qa svg{opacity:1}
+/* pop-up for Collections and Activity */
+dialog.mdl{outline:0;border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 32px));max-height:min(86vh,720px);border-radius:28px;background:var(--panel);color:var(--ink);box-shadow:0 40px 90px -30px rgba(3,20,40,.65),0 0 0 1px var(--line);overflow:hidden}
+dialog.mdl.act{width:min(600px,calc(100vw - 32px))}
+dialog.mdl[open]{display:flex;flex-direction:column;animation:popin .22s cubic-bezier(.2,.8,.2,1)}
+dialog.mdl::backdrop{background:rgba(4,28,54,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:popbg .2s ease}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}}@keyframes popbg{from{opacity:0}}
+.mdl .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 26px 16px}
+.mdl .ph h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}.mdl .ph p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.mdl .px{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}.mdl .px:hover{background:var(--soft)}
+.mdl .pb{padding:0 26px 6px;overflow:auto;min-height:0;scrollbar-width:thin}
+.mdl .pf{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px 22px}
+.pstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.pstat>div{border-radius:18px;padding:14px 16px;background:var(--soft);min-width:0}.pstat>div:first-child{background:var(--gb);color:#fff}
+.pstat small{display:block;font-size:12px;opacity:.8}.pstat b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.pstat i{font-style:normal;font-size:12px;opacity:.75}
+.mdl .pb>.card{border:0;box-shadow:none;background:none;padding:0;margin:0}.mdl .pb>.card>.row{display:none}.mdl .pb>.card svg{display:block;width:100%;height:auto}
+.ptl{list-style:none;margin:0;padding:0}.ptl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:0 0 18px;position:relative}
+.ptl li:not(:last-child)::before{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--line)}
+.ptl .pd{width:12px;height:12px;border-radius:50%;margin-top:4px;background:var(--go);box-shadow:0 0 0 4px var(--panel);position:relative}
+.ptl b{display:block;font-weight:500;font-size:14.5px}.ptl small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.ptl time{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+@media (max-width:640px){dialog.mdl,dialog.mdl.act{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:88vh}.pstat{grid-template-columns:1fr}.mdl .ph{padding:20px 18px 12px}.mdl .pb{padding:0 18px 4px}.mdl .pf{padding:14px 18px 18px}.mdl .pf .btn{flex:1}.ptl li{grid-template-columns:auto minmax(0,1fr)}.ptl time{grid-column:2;padding:0}}
+@media (prefers-reduced-motion:reduce){dialog.mdl[open],dialog.mdl::backdrop{animation:none}}
+.ktiles div[role=button]{cursor:pointer;transition:transform .15s,filter .15s}.ktiles div[role=button]:hover{transform:translateY(-2px);filter:brightness(.96)}.ktiles div.on[role=button]:hover{filter:brightness(1.1)}
+@media (prefers-reduced-motion:reduce){.ktiles div[role=button]:hover{transform:none}}
+dialog.mdl.plots{width:min(680px,calc(100vw - 32px))}
+.pseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);margin-bottom:16px}
+.pseg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer}.pseg button[aria-pressed=true]{background:var(--gb);color:#fff}
+.pgrp{padding:14px 0;border-top:1px solid var(--line)}.pgh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.pgh b{font-weight:600;font-size:15px}.pgh span{font-size:12.5px;color:var(--muted)}
+.pch{display:flex;flex-wrap:wrap;gap:7px}.pch button{min-width:40px;height:36px;padding:0 8px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer}.pch button:hover,.pch button:focus-visible{background:var(--gb);color:#fff;border-color:transparent}.pch i{align-self:center;font-style:normal;font-size:12.5px;color:var(--muted)}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.prow .pno{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
+.prow b{display:block;font-weight:500;font-size:14.5px}.prow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.prow .pend{text-align:right;white-space:nowrap}.prow .pend b{font-weight:600}
+.pbar{display:block;height:5px;border-radius:9px;background:var(--soft);margin-top:8px;overflow:hidden;max-width:260px}.pbar i{display:block;height:100%;border-radius:9px;background:var(--go)}
 </style>
 </head>
 <body>
@@ -447,11 +479,12 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
 <nav id="mnav" aria-label="Main menu" hidden></nav>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Receipt" onclick="if(event.target===this)closeRc()" onkeydown="if(event.key==='Escape')closeRc()"></div>
 <div id="toast" class="toast" hidden role="status"></div>
+<dialog id="pop" class="mdl" tabindex="-1" aria-labelledby="popt" onclick="if(event.target===this)popClose()" onclose="this.innerHTML='';if(POP.from&&POP.from.isConnected)POP.from.focus()"></dialog>
 <div id="navdd" hidden role="menu" onmouseenter="ddKeep()" onmouseleave="if(HOV.matches)ddLater()"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.13';
+const APP_VERSION='2.14';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -846,7 +879,27 @@ function navHover(btn,name){if(!HOV.matches)return;ddKeep();if(btn.getAttribute(
 function navClick(btn,name,ev){if(!HOV.matches)return navMenu(btn,name,ev);ddKeep();ddClose();goNav(navGroups().find(x=>x.name===name).pages[0][0])}
 /* the profile circle: who you are viewing the demo as */
 function roleMenu(btn,ev){ddOpen(btn,[['Office web app','grid','admin'],['Associate mobile app','team','assoc'],['Customer mobile app','user','cust'],['Joining form (mobile)','doc','join']].map(r=>[r[0],r[1],()=>setRole(r[2]),S.role===r[2]]),ev)}
-const moreBtns=()=>{const f=S.dfu||(S.dfu={tab:'all',sel:null,more:''});return [['chart','Collections'],['act','Activity']].map(m=>`<button aria-pressed="${f.more===m[0]}" title="${m[0]==='chart'?'Collections by month':'Recent activity'}" onclick="S.dfu.more=S.dfu.more==='${m[0]}'?'':'${m[0]}';render()">${m[1]}</button>`).join('')};
+const moreBtns=()=>[['chart','Collections','Collections by month'],['act','Activity','Recent activity']].map(m=>`<button aria-haspopup="dialog" title="${m[2]}" onclick="popOpen('${m[0]}',this)">${m[1]}</button>`).join('');
+/* Collections and Activity open in a pop-up over the page, so the Overview underneath stays as it is */
+const POP={from:null};
+function popBody(k,st){
+ if(k==='plots'){const seg=`<div class="pseg" role="group" aria-label="Show">${['Available','Blocked','Booked'].map(s=>`<button aria-pressed="${s===st}" onclick="popOpen('plots',null,'${s}')">${s}</button>`).join('')}</div>`;
+  if(st==='Available'){const rows=projects.map(p=>({p,us:elig(p)})),tot=sum(rows.map(r=>r.us.length));
+   return {t:'Available plots',s:tot+' plot'+(tot===1?'':'s')+' can be booked now. Pick a plot to start its booking.',b:seg+rows.map(r=>`<section class="pgrp"><div class="pgh"><b>${esc(r.p.name)}</b><span>${r.us.length} available</span></div>${r.us.length?`<div class="pch">${r.us.slice(0,40).map(u=>`<button title="Plot ${u.no}, ${aTxt(r.p,u)}" onclick="popClose();newBk('${r.p.id}',${JSON.stringify(u.no).replace(/"/g,'&quot;')});go('booking')">${u.no}</button>`).join('')}${r.us.length>40?`<i>+${r.us.length-40} more</i>`:''}</div>`:'<p class="lead" style="margin:0">No bookable plots in this project.</p>'}</section>`).join(''),
+    f:`<button class="btn" onclick="popClose();go('plist')">Open projects</button><button class="btn p" onclick="popClose();newBk();go('booking')">New booking</button>`}}
+  if(st==='Blocked'){const rows=projects.flatMap(p=>p.units.filter(u=>u.status==='Blocked').map(u=>({p,u})));
+   return {t:'Blocked plots',s:rows.length?rows.length+' plot'+(rows.length===1?' is':'s are')+' held for a customer right now.':'No plot is blocked right now.',b:seg+(rows.length?`<div class="plist">${rows.map(r=>`<div class="prow"><span class="pno">${r.u.no}</span><div><b>${esc(r.u.block&&r.u.block.name||'Held')}</b><small>${esc(r.p.name)}${r.u.block&&r.u.block.by?' · blocked by '+esc(r.u.block.by):''}</small></div><span class="pend">${r.u.block&&r.u.block.exp?`<small>held until</small><b>${fd(r.u.block.exp)}</b>`:''}</span></div>`).join('')}</div>`:'<p class="lead">When a plot is blocked for a customer it shows here.</p>'),
+    f:`<button class="btn p" onclick="popClose();go('layout')">Block a plot</button>`}}
+  const bs=[...bookings].sort((x,y)=>y.bookingDate-x.bookingDate);
+  return {t:'Booked plots',s:bs.length+' booking'+(bs.length===1?'':'s')+' so far, newest first.',b:seg+(bs.length?`<div class="plist">${bs.map(b=>{const d=due(b),pd=paidOf(b),pc=d?Math.min(100,Math.round(pd/d*100)):0;return `<div class="prow"><span class="pno">${b.unit}</span><div><b>${esc(b.name)}</b><small>${esc(P(b.pid).name)} · booked ${fd(b.bookingDate)}</small><span class="pbar"><i style="width:${pc}%"></i></span></div><span class="pend"><small>${pc}% received</small><b>${inr(d)}</b></span></div>`}).join('')}</div>`:'<p class="lead">No bookings yet.</p>'),
+   f:`<button class="btn" onclick="popClose();S.rep=4;go('reports')">Open reports</button><button class="btn p" onclick="popClose();newBk();go('booking')">New booking</button>`}}
+ if(k==='chart'){const booked=sum(bookings.map(due)),col=sum(bookings.map(paidOf)),pays=bookings.flatMap(b=>b.payments),mon=sum(pays.filter(x=>x.date.getFullYear()===TODAY.getFullYear()&&x.date.getMonth()===TODAY.getMonth()).map(x=>x.amount)),pct=booked?Math.round(col/booked*100):0;
+  return {t:'Collections',s:'Money received from clients, month by month',b:`<div class="pstat"><div><small>Collected so far</small><b>${inr(col)}</b><i>${pct}% of bookings</i></div><div><small>This month, ${MON[TODAY.getMonth()]}</small><b>${inr(mon)}</b><i>${mon?'received':'nothing received yet'}</i></div><div><small>Still to collect</small><b>${inr(Math.max(0,booked-col))}</b><i>from ${bookings.length} booking${bookings.length===1?'':'s'}</i></div></div>${collChart()||'<p class="lead">No receipts yet.</p>'}`,
+   f:`<button class="btn" onclick="popClose();S.rep=4;go('reports')">View as table</button><button class="btn p" onclick="popClose();S.vch.credits=0;S.vf={};go('credits')">Record a receipt</button>`}}
+ const ev=[...audit].sort((x,y)=>y.when-x.when).slice(0,8);
+ return {t:'Recent activity',s:'The latest changes made in the office',b:ev.length?`<ol class="ptl">${ev.map(e=>`<li><span class="pd"></span><div><b>${esc(e.text)}</b><small>${esc(P(e.pid).name)} · plot ${e.no} · by ${esc(e.by)}</small></div><time>${fd(e.when)}</time></li>`).join('')}</ol>`:'<p class="lead">Nothing has been recorded yet.</p>',f:`<button class="btn p" onclick="popClose()">Done</button>`}}
+function popOpen(k,btn,st){const d=$('#pop'),x=popBody(k,st);if(btn||!d.open)POP.from=btn||null;d.className='mdl '+k;d.innerHTML=`<div class="ph"><div><h2 id="popt">${x.t}</h2><p>${x.s}</p></div><button class="px" aria-label="Close" onclick="popClose()"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pb">${x.b}</div><div class="pf">${x.f}</div>`;if(!d.open)d.showModal();d.focus()}
+function popClose(){const d=$('#pop');if(d&&d.open)d.close()}
 function homeMenu(btn,ev){ddOpen(btn,[['New booking','user',()=>{newBk();go('booking')}],['Client receipt','in',()=>{S.vch.credits=0;S.vf={};go('credits')}],['Block a plot','map',()=>go('layout')],null,['Add associate','team',()=>{S.master='Associate';S.step=0;go('master')}],['Associate voucher','out',()=>{S.vch.debits=0;S.vf={};go('debits')}],['Traveller voucher','globe',()=>{S.vch.debits=1;S.vf={};go('debits')}],null,['Send an update','bell',()=>go('notify')]],ev)}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#navdd'))ddClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});addEventListener('resize',ddClose);
 const GI={Home:'home',Projects:'grid',Sales:'cal',Team:'team',Accounts:'rupee',WhatsApp:'chat',Rules:'list'};
@@ -891,7 +944,7 @@ V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due))
  const lo=Math.min(...pts),hi=Math.max(...pts,lo+1),X=i=>12+i*(276/5),Y=v=>70-(v-lo)/(hi-lo)*52,path=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
  const spark=`<svg class="kspark" viewBox="0 0 300 92" preserveAspectRatio="none" role="img" aria-label="Total collected at the end of each of the last six months"><defs><linearGradient id="kg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1269b8" stop-opacity=".22"/><stop offset="1" stop-color="#1269b8" stop-opacity="0"/></linearGradient></defs><path d="${path} L288 92 L12 92 Z" fill="url(#kg)"/><path d="${path}" fill="none" stroke="#1269b8" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${pts.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" fill="#1269b8"/>`).join('')}</svg>`;
  const ok=all.filter(u=>u.status==='Available'&&aOK(u)).length,wait=all.filter(u=>!aOK(u)).length,n=s=>all.filter(u=>u.status===s).length;
- const tiles=`<div class="ktiles"><div><small>Blocked</small><b>${n('Blocked')}</b></div><div class="on"><small>Available</small><b>${ok}</b></div><div><small>Booked</small><b>${n('Booked')+n('Sold')+n('Registered')}</b></div></div>`;
+ const tiles=`<div class="ktiles"><div role="button" tabindex="0" aria-haspopup="dialog" title="See the blocked plots" onclick="popOpen('plots',this,'Blocked')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();popOpen('plots',this,'Blocked')}"><small>Blocked</small><b>${n('Blocked')}</b></div><div class="on" role="button" tabindex="0" aria-haspopup="dialog" title="See the available plots" onclick="popOpen('plots',this,'Available')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();popOpen('plots',this,'Available')}"><small>Available</small><b>${ok}</b></div><div role="button" tabindex="0" aria-haspopup="dialog" title="See the booked plots" onclick="popOpen('plots',this,'Booked')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();popOpen('plots',this,'Booked')}"><small>Booked</small><b>${n('Booked')+n('Sold')+n('Registered')}</b></div></div>`;
  const owed=associates.filter(x=>x.role!=='Company').map(x=>({x,v:Math.max(0,sum(eligRows(x.id).map(r=>r.elig))-paidComm(x.id))})).filter(o=>o.v>=1).sort((p,q)=>q.v-p.v),owe=sum(owed.map(o=>o.v));
  const team=`<div class="kpeople">${owed.slice(0,4).map(o=>avc(o.x.name)).join('')||'<span class="ks" style="margin:0">Nothing is waiting to be paid.</span>'}${owed.length?`<button class="btn s" onclick="S.vch.debits=0;S.vf={};go('debits')">Pay out</button>`:''}</div>`;
  const kx=(l,i,tone,v,sub,z,x='')=>`<div class="kxc"><div class="kh"><span>${l}</span><span class="ki ${tone}">${ic(i)}</span></div><div class="kv2">${v}</div><div class="ks">${sub}</div>${x}<div class="kz">${z}</div></div>`;
@@ -913,8 +966,8 @@ V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due))
   <div class="fxh"><h2>${f.tab==='act'?'Quick actions':'Needs attention'}</h2>${f.tab==='att'?`<button class="va" aria-label="Open all reminders" title="All reminders" onclick="go('remind')">${arrow}</button>`:''}</div>
   ${body}</section>`;
  const extra=f.more==='chart'?collChart():f.more==='act'?`<div class="card"><h2>Recent activity</h2><div>${[...audit].sort((x,y)=>y.when-x.when).slice(0,6).map(e=>`<div class="person"><div><b style="font-weight:500">${esc(e.text)}</b><small>${esc(P(e.pid).name)} · plot ${e.no} · ${esc(e.by)} · ${fd(e.when)}</small></div></div>`).join('')}</div></div>`:'';
- return `<div class="hh"><div><h1>Overview</h1><p class="lead">Sales, collections, plots and what needs doing today, ${fd(TODAY)}.</p></div><span class="more mob" role="group" aria-label="Show in place of the list">${moreBtns()}</span></div>
- <div class="kx">${kx('Bookings','cal','b',rs(booked),`<b class="b">${bookings.length}</b> in all · <b class="b">${bNow.n}</b> in ${MON[TODAY.getMonth()]}`,bars)}${kx('Collected','rupee','g',rs(col),`<b class="g">${pct}%</b> of bookings · ${inr(booked-col)} to collect`,spark)}${kx('Plots available','map','',ok+'<small>of '+all.length+'</small>',projects.length+' projects'+(wait?' · '+wait+' waiting for area':''),tiles,`<button class="go" onclick="go('plist')">Open projects</button>`)}${kx('Commission to pay','team','',rs(owe),owed.length?`to <b class="b">${owed.length}</b> ${owed.length===1?'associate':'associates'}, earned on money received`:'All commission earned so far is paid',team)}</div>
+ return `<div class="hh"><div><h1>Overview</h1><p class="lead">Sales, collections, plots and what needs doing today, ${fd(TODAY)}.</p></div><span class="more mob" role="group" aria-label="More to see">${moreBtns()}</span></div>
+ <div class="kx">${kx('Bookings','cal','b',rs(booked),`<b class="b">${bookings.length}</b> in all · <b class="b">${bNow.n}</b> in ${MON[TODAY.getMonth()]}`,bars)}${kx('Collected','rupee','g',rs(col),`<b class="g">${pct}%</b> of bookings · ${inr(booked-col)} to collect`,spark)}${kx('Plots available','map','',ok+'<small>of '+all.length+'</small>',projects.length+' projects'+(wait?' · '+wait+' waiting for area':''),tiles,'')}${kx('Commission to pay','team','',rs(owe),owed.length?`to <b class="b">${owed.length}</b> ${owed.length===1?'associate':'associates'}, earned on money received`:'All commission earned so far is paid',team)}</div>
  ${f.more?`<div class="fxalt">${extra}</div>`:panel}`};
 V.plist=()=>head('Projects','Open a project to see its live plot layout, units, documents and 360° view.',`<button class="btn p" onclick="S.np=null;go('pnew')">New project</button>`)+
  `<div class="pcards">${projects.map((p,i)=>{const n=p.units.length;return `<button class="pcard" onclick="S.pid='${p.id}';go('layout')"><div class="cover">${sceneSvg(T.scenes[i%T.scenes.length],i)}<span class="pill">${p.type}</span></div><div><b class="t">${esc(p.name)}</b><div class="m">${p.addr} · ${p.approved}</div></div>
